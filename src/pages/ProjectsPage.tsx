@@ -1,0 +1,190 @@
+import { motion } from "motion/react"
+import Container from "@/shared/layout/Container"
+import type { Language } from "@/shared/hooks/useLanguage"
+import { useGithubProjects } from "@/shared/hooks/useGitHubProjects"
+
+type ProjectsPageProps = {
+  language: Language
+}
+
+export default function ProjectsPage({ language }: ProjectsPageProps) {
+  const { projects, loading } = useGithubProjects()
+
+  return (
+    <section className="pb-0 pt-4 sm:pt-8 lg:pt-10">
+      <Container>
+       
+
+        {/* Hero / intro */}
+        <div className="mx-auto mb-12 grid max-w-5xl items-center gap-8 sm:mb-14 lg:mb-16 lg:grid-cols-[340px_1fr]">
+          <motion.div
+            initial={{ opacity: 0, x: -28 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.55 }}
+            className="order-1 flex justify-center lg:order-none"
+          >
+            <div className="flex h-[320px] w-full max-w-[260px] items-center justify-center sm:h-[400px] sm:max-w-[300px] lg:h-[460px] lg:max-w-[340px]">
+              <img
+                src="https://res.cloudinary.com/dozwkwkvj/image/upload/v1772765379/ChatGPT_Image_5_mar_2026_20_49_26_qmxjmq.png"
+                alt="Katheryn Méndez portrait light mode"
+                className="block max-h-full w-full object-contain dark:hidden"
+              />
+
+              <img
+                src="https://res.cloudinary.com/dozwkwkvj/image/upload/v1772765822/ChatGPT_Image_5_mar_2026_20_56_47_wh99wa.png"
+                alt="Katheryn Méndez portrait dark mode"
+                className="hidden max-h-full w-full object-contain dark:block"
+              />
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 28 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.08 }}
+            className="order-2 mx-auto w-full max-w-2xl space-y-4 sm:space-y-5 lg:order-none lg:space-y-6"
+          >
+            <div className="px-2 sm:px-4 lg:px-0">
+              <h1 className="text-3xl font-semibold tracking-tight text-neutral-950 sm:text-5xl lg:text-6xl dark:text-white">
+                Katheryn Méndez
+              </h1>
+            </div>
+
+            <div className="max-w-3xl px-2 sm:px-4 lg:px-0">
+              <p className="text-sm leading-7 text-neutral-700 sm:text-base sm:leading-8 lg:text-lg dark:text-neutral-300">
+                {language === "es"
+                  ? "Ingeniera en Sistemas y desarrolladora web. Construyo experiencias digitales modernas, funcionales y visualmente cuidadas. Me interesa crear interfaces limpias, elegantes y bien estructuradas, combinando diseño, lógica y una experiencia agradable para las personas."
+                  : "Systems Engineer and web developer. I build modern, functional, and visually refined digital experiences. I enjoy creating clean, elegant, and well-structured interfaces that combine design, logic, and a pleasant user experience."}
+              </p>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Projects grid */}
+        {/* Section title */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="mx-auto mb-12 max-w-3xl text-center sm:mb-14"
+        >
+          <span className="text-xs font-medium uppercase tracking-[0.25em] text-neutral-500 dark:text-neutral-400">
+            {language === "es" ? "Portafolio" : "Portfolio"}
+          </span>
+
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-neutral-950 sm:text-4xl dark:text-white">
+            {language === "es" ? "Proyectos destacados" : "Featured Projects"}
+          </h2>
+
+          <p className="mt-4 text-sm text-neutral-600 sm:text-base dark:text-neutral-300">
+            {language === "es"
+              ? "Algunos de los proyectos que he desarrollado utilizando tecnologías modernas y buenas prácticas de desarrollo."
+              : "Some of the projects I have built using modern technologies and best development practices."}
+          </p>
+        </motion.div>
+       <div className="mx-auto max-w-5xl">
+        <motion.div
+            initial={{ opacity: 0, y: 26 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.16 }}
+            className="mt-10 grid gap-5 sm:mt-12 md:grid-cols-2 xl:grid-cols-2"
+        >
+             
+          {loading ? (
+            <p className="text-neutral-500 dark:text-neutral-400">
+              {language === "es" ? "Cargando proyectos..." : "Loading projects..."}
+            </p>
+          ) : (
+            projects.map((project) => (
+              <article
+                key={project.id}
+                className="group overflow-hidden rounded-[28px] border border-[var(--card-border)] bg-[var(--card)]"
+              >
+                {/* Image */}
+                <div className="relative aspect-[16/10] overflow-hidden rounded-t-[28px]">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+
+                  <div className="absolute inset-0 bg-black/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="flex translate-y-3 items-center gap-3 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+                      {project.demoUrl ? (
+                        <a
+                          href={project.demoUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label="Open live demo"
+                          className="flex h-14 w-14 items-center justify-center rounded-full bg-black text-white transition-transform duration-200 hover:scale-105"
+                        >
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="18"
+                            height="18"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <path d="M7 17L17 7" />
+                            <path d="M8 7h9v9" />
+                          </svg>
+                        </a>
+                      ) : null}
+
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label="Open GitHub repository"
+                        className="flex h-14 w-14 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md transition-transform duration-200 hover:scale-105"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill="currentColor"
+                        >
+                          <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.02c-3.2.7-3.88-1.35-3.88-1.35-.52-1.3-1.27-1.64-1.27-1.64-1.04-.7.08-.69.08-.69 1.14.08 1.75 1.18 1.75 1.18 1.02 1.74 2.67 1.24 3.32.95.1-.74.4-1.24.72-1.52-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.47.11-3.06 0 0 .97-.31 3.19 1.17a11.1 11.1 0 0 1 5.8 0c2.22-1.48 3.19-1.17 3.19-1.17.62 1.59.23 2.77.11 3.06.74.8 1.18 1.82 1.18 3.07 0 4.41-2.7 5.38-5.27 5.66.41.36.77 1.06.77 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Content */}
+                <div className="p-6">
+                  <h3 className="text-xl font-semibold text-neutral-950 dark:text-white">
+                    {project.title}
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-6 text-neutral-600 dark:text-neutral-300">
+                    {language === "es" ? project.descriptionEs : project.descriptionEn}
+                  </p>
+
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {project.tech.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-full border border-black/10 px-3 py-1 text-xs text-neutral-600 dark:border-white/10 dark:text-neutral-300"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))
+          )}
+        </motion.div>
+       </div>
+      </Container>
+    </section>
+  )
+}

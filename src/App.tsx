@@ -1,35 +1,37 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { Route, Routes } from "react-router-dom"
+import Navbar from "@/shared/layout/Navbar"
+import Footer from "@/shared/layout/Footer"
+import ProjectsPage from "@/pages/ProjectsPage"
+import AboutPage from "@/pages/AboutPage"
+import WhatElsePage from "@/pages/WhatElsePage"
+import CvPage from "@/pages/CvPage"
 
-function App() {
-  const [count, setCount] = useState(0)
+import { useLanguage } from "@/shared/hooks/useLanguage"
+import { useTheme } from "./shared/hooks/useTheme"
+
+export default function App() {
+  const { language, toggleLanguage } = useLanguage()
+  const { isDark, toggleTheme } = useTheme()
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] transition-colors duration-300">
+      <Navbar
+        language={language}
+        toggleLanguage={toggleLanguage}
+        isDark={isDark}
+        toggleTheme={toggleTheme}
+      />
+
+      <main>
+        <Routes>
+          <Route path="/" element={<ProjectsPage language={language} />} />
+          <Route path="/about" element={<AboutPage language={language} />} />
+          <Route path="/what-else" element={<WhatElsePage language={language} />} />
+          <Route path="/cv" element={<CvPage language={language} />} />
+        </Routes>
+      </main>
+
+      <Footer language={language} />
+    </div>
   )
 }
-
-export default App
