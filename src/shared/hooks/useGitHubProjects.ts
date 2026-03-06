@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { projectMeta, type PortfolioProject } from "../data/projects"
 
-export function useGithubProjects() {
+export function useGithubProjects() { //
   const [projects, setProjects] = useState<PortfolioProject[]>([])
   const [loading, setLoading] = useState(true)
 

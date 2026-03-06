@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { NavLink } from "react-router-dom"
 import { motion, AnimatePresence } from "motion/react"
 import Container from "@/shared/layout/Container"
@@ -20,7 +20,11 @@ export default function Navbar({
 }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [isVisible, setIsVisible] = useState(true)
-  const [lastScrollY, setLastScrollY] = useState(0)
+
+  const lastScrollYRef = useRef(0)
+  const tickingRef = useRef(false)
+  const navbarRef = useRef<HTMLElement | null>(null)
+  const mobileMenuRef = useRef<HTMLDivElement | null>(null)
 
   const navItems = [
     { to: "/", labelEs: "Proyectos", labelEn: "Work" },
@@ -42,35 +46,70 @@ export default function Navbar({
   }, [])
 
   useEffect(() => {
-    let ticking = false
-
     const handleScroll = () => {
       const currentScrollY = window.scrollY
 
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const scrollDifference = currentScrollY - lastScrollY
+      if (tickingRef.current) return
 
-          if (currentScrollY <= 40) {
-            setIsVisible(true)
-            } else if (scrollDifference > 18) {
-            setIsVisible(false)
-            setMenuOpen(false)
-            } else if (scrollDifference < -14) {
-            setIsVisible(true)
-            }
+      tickingRef.current = true
 
-          setLastScrollY(currentScrollY)
-          ticking = false
-        })
+      window.requestAnimationFrame(() => {
+        const lastScrollY = lastScrollYRef.current
+        const scrollDifference = currentScrollY - lastScrollY
 
-        ticking = true
-      }
+        if (currentScrollY <= 40) {
+          setIsVisible(true)
+        } else if (scrollDifference > 18) {
+          setIsVisible(false)
+          setMenuOpen(false)
+        } else if (scrollDifference < -14) {
+          setIsVisible(true)
+        }
+
+        lastScrollYRef.current = currentScrollY
+        tickingRef.current = false
+      })
     }
 
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
-  }, [lastScrollY])
+  }, [])
+
+  useEffect(() => {
+    const handlePointerDown = (event: MouseEvent | TouchEvent) => {
+      if (!menuOpen) return
+
+      const target = event.target as Node
+
+      if (
+        mobileMenuRef.current &&
+        !mobileMenuRef.current.contains(target) &&
+        navbarRef.current &&
+        !navbarRef.current.contains(target)
+      ) {
+        setMenuOpen(false)
+      }
+    }
+
+    document.addEventListener("mousedown", handlePointerDown)
+    document.addEventListener("touchstart", handlePointerDown)
+
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown)
+      document.removeEventListener("touchstart", handlePointerDown)
+    }
+  }, [menuOpen])
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false)
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [])
 
   const logoSrc = isDark
     ? "https://res.cloudinary.com/dozwkwkvj/image/upload/v1772768835/ChatGPT_Image_5_mar_2026_21_47_03_ujtprs.png"
@@ -78,14 +117,13 @@ export default function Navbar({
 
   return (
     <motion.header
-        className="sticky top-0 z-50"
-        initial={{ y: 0 }}
-        animate={{
-            y: isVisible ? 0 : -100,
-        }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      ref={navbarRef}
+      className="fixed inset-x-0 top-0 z-50"
+      initial={{ y: 0 }}
+      animate={{ y: isVisible ? 0 : -120 }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
     >
-      <Container className="pt-4 sm:pt-6">
+      <Container className="relative pt-4 sm:pt-6">
         <motion.div
           initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -233,7 +271,9 @@ export default function Navbar({
                   type="button"
                   onClick={() => setMenuOpen((prev) => !prev)}
                   aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/10 text-neutral-700 transition-all duration-200 hover:bg-neutral-100 active:scale-95 dark:border-white/10 dark:text-neutral-200 dark:hover:bg-neutral-800"
+                  aria-expanded={menuOpen}
+                  aria-controls="mobile-menu"
+                  className="relative z-[60] inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/10 text-neutral-700 transition-all duration-200 hover:bg-neutral-100 active:scale-95 dark:border-white/10 dark:text-neutral-200 dark:hover:bg-neutral-800"
                 >
                   <div className="relative h-4 w-5">
                     <span
@@ -260,51 +300,66 @@ export default function Navbar({
             </div>
           </div>
 
-          {/* Mobile dropdown */}
+          {/* Mobile dropdown overlay */}
           <AnimatePresence>
             {menuOpen && (
-              <motion.div
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.22 }}
-                className="mt-3 md:hidden"
-              >
-                <div className="overflow-hidden rounded-[24px] border border-black/10 bg-white/90 shadow-[0_14px_36px_rgba(0,0,0,0.08)] backdrop-blur-xl dark:border-white/10 dark:bg-neutral-950/90">
-                  <nav className="flex flex-col p-2">
-                    {navItems.map((item) => (
-                      <NavLink
-                        key={item.to}
-                        to={item.to}
-                        onClick={() => setMenuOpen(false)}
-                        className={({ isActive }) =>
-                          cn(
-                            "rounded-2xl px-4 py-3 text-[15px] font-medium transition-all duration-200",
-                            isActive
-                              ? "bg-neutral-100 text-neutral-950 dark:bg-neutral-800 dark:text-white"
-                              : "text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950 dark:text-neutral-300 dark:hover:bg-neutral-900 dark:hover:text-white"
-                          )
-                        }
-                      >
-                        {language === "es" ? item.labelEs : item.labelEn}
-                      </NavLink>
-                    ))}
+              <>
+                <motion.button
+                  type="button"
+                  aria-label="Cerrar menú"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.18 }}
+                  className="fixed inset-0 z-40 bg-transparent md:hidden"
+                  onClick={() => setMenuOpen(false)}
+                />
 
-                    <div className="mt-2 border-t border-black/10 px-2 pt-3 dark:border-white/10">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          toggleLanguage()
-                          setMenuOpen(false)
-                        }}
-                        className="inline-flex h-10 items-center justify-center rounded-full border border-black/15 px-4 text-sm font-medium text-neutral-700 transition-all duration-200 hover:bg-neutral-900 hover:text-white active:scale-95 dark:border-white/15 dark:text-neutral-200 dark:hover:bg-white dark:hover:text-neutral-950"
-                      >
-                        {langLabel}
-                      </button>
-                    </div>
-                  </nav>
-                </div>
-              </motion.div>
+                <motion.div
+                  id="mobile-menu"
+                  ref={mobileMenuRef}
+                  initial={{ opacity: 0, y: -10, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -10, scale: 0.98 }}
+                  transition={{ duration: 0.22 }}
+                  className="absolute left-0 right-0 top-[calc(100%+12px)] z-50 md:hidden"
+                >
+                  <div className="overflow-hidden rounded-[24px] border border-black/10 bg-white/90 shadow-[0_14px_36px_rgba(0,0,0,0.08)] backdrop-blur-xl dark:border-white/10 dark:bg-neutral-950/90">
+                    <nav className="flex flex-col p-2">
+                      {navItems.map((item) => (
+                        <NavLink
+                          key={item.to}
+                          to={item.to}
+                          onClick={() => setMenuOpen(false)}
+                          className={({ isActive }) =>
+                            cn(
+                              "rounded-2xl px-4 py-3 text-[15px] font-medium transition-all duration-200",
+                              isActive
+                                ? "bg-neutral-100 text-neutral-950 dark:bg-neutral-800 dark:text-white"
+                                : "text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950 dark:text-neutral-300 dark:hover:bg-neutral-900 dark:hover:text-white"
+                            )
+                          }
+                        >
+                          {language === "es" ? item.labelEs : item.labelEn}
+                        </NavLink>
+                      ))}
+
+                      <div className="mt-2 border-t border-black/10 px-2 pt-3 dark:border-white/10">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            toggleLanguage()
+                            setMenuOpen(false)
+                          }}
+                          className="inline-flex h-10 items-center justify-center rounded-full border border-black/15 px-4 text-sm font-medium text-neutral-700 transition-all duration-200 hover:bg-neutral-900 hover:text-white active:scale-95 dark:border-white/15 dark:text-neutral-200 dark:hover:bg-white dark:hover:text-neutral-950"
+                        >
+                          {langLabel}
+                        </button>
+                      </div>
+                    </nav>
+                  </div>
+                </motion.div>
+              </>
             )}
           </AnimatePresence>
         </motion.div>
