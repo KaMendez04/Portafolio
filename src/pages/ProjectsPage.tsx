@@ -42,17 +42,17 @@ export default function ProjectsPage({ language }: ProjectsPageProps) {
             initial={{ opacity: 0, x: 28 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.08 }}
-            className="order-2 mx-auto w-full max-w-2xl space-y-4 sm:space-y-5 lg:order-none lg:space-y-6"
-          >
+            className="order-2 mx-auto w-full max-w-2xl space-y-4 text-center sm:space-y-5 sm:text-left lg:order-none lg:space-y-6"
+            >
             <div className="px-2 sm:px-4 lg:px-0">
-              <h1 className="text-3xl font-semibold tracking-tight text-neutral-950 sm:text-5xl lg:text-6xl dark:text-white">
-                Katheryn Méndez
+              <h1 className="text-3xl font-semibold tracking-tight text-neutral-950 sm:text-5xl lg:text-6xl dark:text-white text-center sm:text-left">
+                    Katheryn Méndez
               </h1>
             </div>
 
             <div className="max-w-3xl px-2 sm:px-4 lg:px-0">
-              <p className="text-sm leading-7 text-neutral-700 sm:text-base sm:leading-8 lg:text-lg dark:text-neutral-300">
-                {language === "es"
+              <p className="text-sm leading-7 text-neutral-700 sm:text-base sm:leading-8 lg:text-lg dark:text-neutral-300 text-center sm:text-left">
+                    {language === "es"
                   ? "Soy Ingeniera en Sistemas y desarrolladora web. Construyo experiencias digitales modernas, funcionales y visualmente cuidadas. Me interesa crear interfaces limpias, elegantes y bien estructuradas, combinando diseño, lógica y una experiencia agradable para las personas."
                   : "I'm Systems Engineer and web developer. I build modern, functional, and visually refined digital experiences. I enjoy creating clean, elegant, and well-structured interfaces that combine design, logic, and a pleasant user experience."}
               </p>
@@ -68,7 +68,7 @@ export default function ProjectsPage({ language }: ProjectsPageProps) {
           transition={{ duration: 0.5 }}
           className="mx-auto mb-12 max-w-3xl text-center sm:mb-14"
         >
-          <span className="text-xs font-medium uppercase tracking-[0.25em] text-neutral-500 dark:text-neutral-400">
+          <span className="text-xs font-medium uppercase border rounded-full px-3 py-1 tracking-[0.25em] text-neutral-500 dark:text-neutral-400">
             {language === "es" ? "Portafolio" : "Portfolio"}
           </span>
 
