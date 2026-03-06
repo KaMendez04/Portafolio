@@ -53,8 +53,8 @@ export default function ProjectsPage({ language }: ProjectsPageProps) {
             <div className="max-w-3xl px-2 sm:px-4 lg:px-0">
               <p className="text-sm leading-7 text-neutral-700 sm:text-base sm:leading-8 lg:text-lg dark:text-neutral-300">
                 {language === "es"
-                  ? "Ingeniera en Sistemas y desarrolladora web. Construyo experiencias digitales modernas, funcionales y visualmente cuidadas. Me interesa crear interfaces limpias, elegantes y bien estructuradas, combinando diseño, lógica y una experiencia agradable para las personas."
-                  : "Systems Engineer and web developer. I build modern, functional, and visually refined digital experiences. I enjoy creating clean, elegant, and well-structured interfaces that combine design, logic, and a pleasant user experience."}
+                  ? "Soy Ingeniera en Sistemas y desarrolladora web. Construyo experiencias digitales modernas, funcionales y visualmente cuidadas. Me interesa crear interfaces limpias, elegantes y bien estructuradas, combinando diseño, lógica y una experiencia agradable para las personas."
+                  : "I'm Systems Engineer and web developer. I build modern, functional, and visually refined digital experiences. I enjoy creating clean, elegant, and well-structured interfaces that combine design, logic, and a pleasant user experience."}
               </p>
             </div>
           </motion.div>
