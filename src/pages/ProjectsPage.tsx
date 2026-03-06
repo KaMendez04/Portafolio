@@ -16,8 +16,7 @@ export default function ProjectsPage({ language }: ProjectsPageProps) {
        
 
         {/* Hero / intro */}
-        <div className="mx-auto mb-12 grid max-w-5xl items-center gap-8 sm:mb-14 lg:mb-16 lg:grid-cols-[340px_1fr]">
-          <motion.div
+        <div className="mx-auto mb-24 grid max-w-5xl items-center gap-8 sm:gap-6 sm:mb-20 lg:mb-16 lg:grid-cols-[340px_1fr]">          <motion.div
             initial={{ opacity: 0, x: -28 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.55 }}
@@ -62,11 +61,12 @@ export default function ProjectsPage({ language }: ProjectsPageProps) {
 
         {/* Projects grid */}
         {/* Section title */}
+        <div className="mx-auto max-w-5xl mt-10 sm:mt-24 lg:mt-10">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="mx-auto mb-12 max-w-3xl text-center sm:mb-14"
+          className="mx-auto mb-12 max-w-3xl pt-10 text-center sm:pt-18 lg:pt-5"
         >
           <span className="text-xs font-medium uppercase border rounded-full px-3 py-1 tracking-[0.25em] text-neutral-500 dark:text-neutral-400">
             {language === "es" ? "Portafolio" : "Portfolio"}
@@ -82,7 +82,7 @@ export default function ProjectsPage({ language }: ProjectsPageProps) {
               : "Some of the projects I have built using modern technologies and best development practices."}
           </p>
         </motion.div>
-       <div className="mx-auto max-w-5xl">
+      
         <motion.div
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
