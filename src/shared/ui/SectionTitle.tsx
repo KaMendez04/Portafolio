@@ -2,11 +2,13 @@ import { motion } from "motion/react"
 
 type SectionTitleProps = {
   eyebrow?: string
+  title?: string
   description?: string
 }
 
 export default function SectionTitle({
   eyebrow,
+  title,
   description,
 }: SectionTitleProps) {
   return (
@@ -28,6 +30,7 @@ export default function SectionTitle({
         transition={{ duration: 0.5, delay: 0.05 }}
         className="max-w-4xl text-4xl font-semibold tracking-tight sm:text-5xl md:text-6xl"
       >
+        {title}
       </motion.h1>
 
       {description ? (

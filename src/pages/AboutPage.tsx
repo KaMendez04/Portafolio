@@ -1,113 +1,52 @@
+import { AnimatePresence, motion } from "motion/react"
+import { useMemo, useState } from "react"
+
 import Container from "@/shared/layout/Container"
-import SectionTitle from "@/shared/ui/SectionTitle"
+import {
+  certifications,
+  education,
+  experience,
+  technicalSkills,
+} from "@/shared/data/about"
 import type { Language } from "@/shared/hooks/useLanguage"
-
-import { C as Cpp } from "@/shared/icons/cpp"
-import { C as CSharp } from "@/shared/icons/csharp"
-import { JavaScript } from "@/shared/icons/js"
-
-import { TypeScript } from "@/shared/icons/ts"
-import { React as ReactIcon } from "@/shared/icons/react"
-import { Nodejs } from "@/shared/icons/node"
-import { HTML5 } from "@/shared/icons/html"
-import { CSSNew } from "@/shared/icons/css"
-import { MySQL } from "@/shared/icons/mysql"
-import { MicrosoftSQLServer } from "@/shared/icons/sqlserver"
-import { Git } from "@/shared/icons/git"
-import { GitHub } from "@/shared/icons/github"
-import { Figma } from "@/shared/icons/figma"
-
 
 type AboutPageProps = {
   language: Language
 }
 
-type Skill = {
-  name: string
-  Icon: React.ElementType
-}
-
 export default function AboutPage({ language }: AboutPageProps) {
-  const technicalSkills: Skill[] = [
-    { name: "C++", Icon: Cpp },
-    { name: "C#", Icon: CSharp },
-    { name: "JavaScript", Icon: JavaScript },
-    { name: "TypeScript", Icon: TypeScript },
-    { name: "React", Icon: ReactIcon },
-    { name: "Node.js", Icon: Nodejs },
-    { name: "HTML5", Icon: HTML5 },
-    { name: "CSS3", Icon: CSSNew },
-    // { name: "Tailwind CSS", Icon: Tailwind }, // Icon not available
-    { name: "SQL", Icon: MicrosoftSQLServer },
-    { name: "MySQL", Icon: MySQL },
-    { name: "Git", Icon: Git },
-    { name: "GitHub", Icon: GitHub },
-    { name: "Figma", Icon: Figma },
-    // { name: "Arduino", Icon: Arduino }, // Icon not available
-  ]
-
   const professionalSummary =
     language === "es"
       ? "Soy estudiante de Ingeniería en Sistemas y desarrolladora web enfocada en crear interfaces modernas, funcionales y visualmente cuidadas. Me interesa construir experiencias digitales limpias, responsivas y bien estructuradas, combinando diseño, desarrollo frontend y aprendizaje continuo. Disfruto trabajar con tecnologías como React, TypeScript, Tailwind CSS y JavaScript, y también he desarrollado proyectos académicos utilizando C++, C#, bases de datos y herramientas orientadas a la resolución de problemas reales."
       : "I am a Systems Engineering student and web developer focused on building modern, functional, and visually polished interfaces. I enjoy creating clean, responsive, and well-structured digital experiences by combining design, frontend development, and continuous learning. I work with technologies such as React, TypeScript, Tailwind CSS, and JavaScript, and I have also developed academic projects using C++, C#, databases, and tools oriented toward solving real-world problems."
 
-  const experience = [
-    {
-      titleEs: "Tutora universitaria",
-      titleEn: "University Tutor",
-      companyEs: "Universidad Nacional",
-      companyEn: "National University",
-      periodEs: "Experiencia académica",
-      periodEn: "Academic experience",
-      descriptionEs:
-        "Apoyo a estudiantes en cursos relacionados con lógica, programación y áreas afines, fortaleciendo habilidades de comunicación, liderazgo, resolución de problemas y acompañamiento académico.",
-      descriptionEn:
-        "Supported students in courses related to logic, programming, and related areas, strengthening communication, leadership, problem-solving, and academic mentoring skills.",
-    },
-    {
-      titleEs: "Desarrollo de proyectos académicos y personales",
-      titleEn: "Academic and Personal Project Development",
-      companyEs: "Frontend / Web Development",
-      companyEn: "Frontend / Web Development",
-      periodEs: "En desarrollo",
-      periodEn: "Ongoing",
-      descriptionEs:
-        "Diseño y desarrollo de interfaces web modernas, landing pages, paneles administrativos y portafolios personales utilizando React, TypeScript, Tailwind CSS y herramientas de diseño centradas en la experiencia del usuario.",
-      descriptionEn:
-        "Designed and developed modern web interfaces, landing pages, administrative dashboards, and personal portfolios using React, TypeScript, Tailwind CSS, and user-centered design tools.",
-    },
-  ]
+  const certificationYears = useMemo(() => {
+    return [...new Set(certifications.map((cert) => cert.year))].sort()
+  }, [])
 
-  const education = [
-    {
-      titleEs: "Ingeniería en Sistemas",
-      titleEn: "Systems Engineering",
-      institutionEs: "Universidad Nacional de Costa Rica",
-      institutionEn: "National University of Costa Rica",
-      periodEs: "En curso",
-      periodEn: "In progress",
-      descriptionEs:
-        "Formación en desarrollo de software, estructuras de datos, bases de datos, arquitectura de computadoras, programación web y resolución de problemas computacionales.",
-      descriptionEn:
-        "Education focused on software development, data structures, databases, computer architecture, web programming, and computational problem solving.",
-    },
-  ]
+  const [activeYear, setActiveYear] = useState<string>(
+    certificationYears.at(-1) ?? "",
+  )
+
+  const filteredCertifications = useMemo(() => {
+    return certifications.filter((cert) => cert.year === activeYear)
+  }, [activeYear])
 
   return (
     <section className="pb-16 pt-28 sm:pt-32 lg:pt-36">
       <Container>
-        <SectionTitle
-          eyebrow={language === "es" ? "Sobre mí" : "About me"}
-        />
-
-        <div className="mt-12 space-y-8">
+        <div className="mx-auto mt-12 max-w-5xl space-y-8">
           {/* Foto + Summary */}
           <div className="grid gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
             <div className="rounded-[28px] p-4">
-              <div className="overflow-hidden rounded-[24px] border border-[var(--card-border)] bg-black/5 dark:bg-white/5">
+              <div className="overflow-hidden rounded-[24px] border border-neutral-200 bg-neutral-50 dark:border-[var(--card-border)] dark:bg-white/5">
                 <img
-                  src="/images/about-profile.png"
-                  alt={language === "es" ? "Foto de Katheryn" : "Katheryn profile photo"}
+                  src="https://res.cloudinary.com/dozwkwkvj/image/upload/v1772850680/WhatsApp_Image_2026-03-06_at_3.42.51_PM_ug3ral.jpg"
+                  alt={
+                    language === "es"
+                      ? "Foto de Katheryn"
+                      : "Katheryn profile photo"
+                  }
                   className="h-full w-full object-cover"
                 />
               </div>
@@ -116,27 +55,29 @@ export default function AboutPage({ language }: AboutPageProps) {
             <div className="rounded-[28px] p-6 sm:p-8">
               <div className="mb-6 flex flex-wrap gap-3">
                 <a
-                  href="https://github.com/TU-USUARIO"
+                  href="https://github.com/KaMendez04"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center rounded-full border border-[var(--card-border)] px-4 py-2 text-sm font-medium transition hover:-translate-y-0.5"
+                  className="inline-flex items-center rounded-full border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-800 transition hover:-translate-y-0.5 hover:border-neutral-300 hover:bg-neutral-50 dark:border-[var(--card-border)] dark:bg-transparent dark:text-white"
                 >
                   GitHub
                 </a>
 
                 <a
-                  href="https://www.linkedin.com/in/TU-USUARIO"
+                  href="https://www.linkedin.com/in/katheryn-mendezq"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center rounded-full border border-[var(--card-border)] px-4 py-2 text-sm font-medium transition hover:-translate-y-0.5"
+                  className="inline-flex items-center rounded-full border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-800 transition hover:-translate-y-0.5 hover:border-neutral-300 hover:bg-neutral-50 dark:border-[var(--card-border)] dark:bg-transparent dark:text-white"
                 >
                   LinkedIn
                 </a>
               </div>
 
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500 dark:text-neutral-400">
-                  {language === "es" ? "Professional Summary" : "Professional Summary"}
+                <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-600 dark:text-neutral-400">
+                  {language === "es"
+                    ? "Professional Summary"
+                    : "Professional Summary"}
                 </p>
 
                 <h3 className="mt-3 text-2xl font-semibold tracking-tight text-neutral-900 dark:text-white sm:text-3xl">
@@ -145,7 +86,7 @@ export default function AboutPage({ language }: AboutPageProps) {
                     : "Systems Engineering student and web developer"}
                 </h3>
 
-                <p className="mt-5 max-w-3xl leading-7 text-neutral-600 dark:text-neutral-300">
+                <p className="mt-5 max-w-3xl leading-7 text-neutral-700 dark:text-neutral-300">
                   {professionalSummary}
                 </p>
               </div>
@@ -153,41 +94,38 @@ export default function AboutPage({ language }: AboutPageProps) {
           </div>
 
           {/* Habilidades técnicas */}
-         {/* Habilidades técnicas */}
-<div className="rounded-[28px]  p-6 sm:p-8">
-  
-  <div className="mb-6">
-    <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500 dark:text-neutral-400">
-      {language === "es" ? "Habilidades técnicas" : "Technical Skills"}
-    </p>
+          <div className="rounded-[28px] p-6 sm:p-8">
+            <div className="mb-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-600 dark:text-neutral-400">
+                {language === "es" ? "Habilidades técnicas" : "Technical Skills"}
+              </p>
 
-    <h3 className="mt-3 text-2xl font-semibold tracking-tight text-neutral-900 dark:text-white">
-      {language === "es"
-        ? "Tecnologías con las que he trabajado"
-        : "Technologies I have worked with"}
-    </h3>
-  </div>
+              <h3 className="mt-3 text-2xl font-semibold tracking-tight text-neutral-900 dark:text-white">
+                {language === "es"
+                  ? "Tecnologías con las que he trabajado"
+                  : "Technologies I have worked with"}
+              </h3>
+            </div>
 
-  <div className="flex flex-wrap gap-3">
-    {technicalSkills.map((skill) => (
-      <div
-        key={skill.name}
-        className="flex items-center gap-2 rounded-full border border-[var(--card-border)] bg-black/5 px-4 py-2 text-sm font-medium transition hover:-translate-y-0.5 dark:bg-white/5"
-      >
-        <skill.Icon className="h-5 w-5" />
-        <span className="text-neutral-800 dark:text-neutral-200">
-          {skill.name}
-        </span>
-      </div>
-    ))}
-  </div>
-
-</div>
+            <div className="flex flex-wrap gap-3">
+              {technicalSkills.map((skill) => (
+                <div
+                  key={skill.name}
+                  className="flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-800 transition hover:-translate-y-0.5 hover:border-neutral-300 hover:bg-neutral-50 dark:border-[var(--card-border)] dark:bg-white/5 dark:text-neutral-200"
+                >
+                  <skill.Icon className="h-5 w-5" />
+                  <span className="text-neutral-800 dark:text-neutral-200">
+                    {skill.name}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
 
           {/* Experience */}
           <div className="rounded-[28px] p-6 sm:p-8">
             <div className="mb-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500 dark:text-neutral-400">
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-600 dark:text-neutral-400">
                 {language === "es" ? "Experiencia" : "Experience"}
               </p>
 
@@ -202,24 +140,24 @@ export default function AboutPage({ language }: AboutPageProps) {
               {experience.map((item, index) => (
                 <div
                   key={`${item.titleEs}-${index}`}
-                  className="rounded-2xl border border-[var(--card-border)] bg-black/5 p-5 dark:bg-white/5"
+                  className="rounded-2xl border border-neutral-200 bg-neutral-50 p-5 dark:border-[var(--card-border)] dark:bg-white/5"
                 >
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                     <div>
                       <h4 className="text-lg font-semibold text-neutral-900 dark:text-white">
                         {language === "es" ? item.titleEs : item.titleEn}
                       </h4>
-                      <p className="text-sm text-neutral-500 dark:text-neutral-400">
+                      <p className="text-sm text-neutral-600 dark:text-neutral-400">
                         {language === "es" ? item.companyEs : item.companyEn}
                       </p>
                     </div>
 
-                    <span className="text-sm text-neutral-500 dark:text-neutral-400">
+                    <span className="text-sm text-neutral-600 dark:text-neutral-400">
                       {language === "es" ? item.periodEs : item.periodEn}
                     </span>
                   </div>
 
-                  <p className="mt-4 leading-7 text-neutral-600 dark:text-neutral-300">
+                  <p className="mt-4 leading-7 text-neutral-700 dark:text-neutral-300">
                     {language === "es"
                       ? item.descriptionEs
                       : item.descriptionEn}
@@ -229,10 +167,240 @@ export default function AboutPage({ language }: AboutPageProps) {
             </div>
           </div>
 
+          {/* Certifications timeline by year */}
+          <div className="rounded-[28px] p-6 sm:p-8">
+            <div className="mb-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-600 dark:text-neutral-400">
+                {language === "es" ? "Certificaciones" : "Certifications"}
+              </p>
+
+              <h3 className="mt-3 text-2xl font-semibold tracking-tight text-neutral-900 dark:text-white">
+                {language === "es"
+                  ? "Línea del tiempo de certificados"
+                  : "Certification timeline"}
+              </h3>
+
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-neutral-700 dark:text-neutral-300">
+                {language === "es"
+                  ? "Selecciona un año para ver las certificaciones obtenidas en ese período."
+                  : "Select a year to view the certifications obtained during that period."}
+              </p>
+            </div>
+
+            {/* Timeline years */}
+            <div className="mb-10">
+              {/* Mobile */}
+              <div className="md:hidden">
+                <div className="mb-2 flex items-center gap-3">
+                  <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-neutral-600 dark:text-neutral-400">
+                    {language === "es" ? "Desliza" : "Scroll"}
+                  </span>
+
+                  <span className="h-px flex-1 bg-neutral-300 dark:bg-[var(--card-border)]" />
+                </div>
+
+                <div className="grid grid-cols-[68px_minmax(0,1fr)] gap-4">
+                  {/* Left timeline column */}
+                  <div className="relative">
+                    <div className="pointer-events-none absolute inset-x-0 top-0 z-30 h-6 bg-gradient-to-b from-white to-transparent dark:from-[var(--background)]" />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-8 bg-gradient-to-t from-white to-transparent dark:from-[var(--background)]" />
+
+                    <div className="relative max-h-[360px] overflow-y-auto pr-1 [scrollbar-width:thin]">
+                      <div className="absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-neutral-300 dark:bg-[var(--card-border)]" />
+
+                      <div className="relative flex flex-col gap-4 py-2">
+                        {certificationYears.map((year) => {
+                          const isActive = year === activeYear
+
+                          return (
+                            <button
+                              key={year}
+                              type="button"
+                              onClick={() => setActiveYear(year)}
+                              className="relative flex h-[52px] items-center justify-center"
+                            >
+                              <span
+                                className={`absolute left-1/2 top-1/2 z-10 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border transition-all duration-300 ${
+                                  isActive
+                                    ? "border-neutral-900 bg-neutral-900 dark:border-white dark:bg-white"
+                                    : "border-neutral-300 bg-white dark:border-[var(--card-border)] dark:bg-[var(--background)]"
+                                }`}
+                              />
+
+                              <span
+                                className={`relative z-20 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition-all duration-300 ${
+                                  isActive
+                                    ? "border-neutral-900 bg-neutral-900 text-white shadow-[0_0_0_4px_rgba(23,23,23,0.06)] dark:border-white dark:bg-white dark:text-black dark:shadow-[0_0_0_4px_rgba(255,255,255,0.06)]"
+                                    : "border-neutral-200 bg-white text-neutral-700 dark:border-[var(--card-border)] dark:bg-[var(--background)] dark:text-neutral-300"
+                                }`}
+                              >
+                                {year}
+                              </span>
+                            </button>
+                          )
+                        })}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Right cards column */}
+                  <div className="min-w-0">
+                    <motion.div
+                      key={`mobile-label-${activeYear}`}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.25, ease: "easeOut" }}
+                      className="mb-4"
+                    >
+                      <p className="text-sm font-medium text-neutral-600 dark:text-neutral-400">
+                        {language === "es"
+                          ? `Certificaciones obtenidas en ${activeYear}`
+                          : `Certifications earned in ${activeYear}`}
+                      </p>
+                    </motion.div>
+
+                    <div className="relative">
+                      <div className="pointer-events-none absolute inset-x-0 top-0 z-30 h-6 bg-gradient-to-b from-white to-transparent dark:from-[var(--background)]" />
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-8 bg-gradient-to-t from-white to-transparent dark:from-[var(--background)]" />
+
+                      <div className="max-h-[360px] overflow-y-auto pr-1 [scrollbar-width:thin]">
+                        <AnimatePresence mode="wait">
+                          <motion.div
+                            key={`mobile-certs-${activeYear}`}
+                            initial={{ opacity: 0, y: 14 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -10 }}
+                            transition={{ duration: 0.28, ease: "easeOut" }}
+                            className="space-y-3 py-2"
+                          >
+                            {filteredCertifications.map((cert, index) => (
+                              <motion.div
+                                key={`${cert.title}-${cert.year}-mobile`}
+                                initial={{ opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{
+                                  duration: 0.22,
+                                  delay: index * 0.04,
+                                  ease: "easeOut",
+                                }}
+                                className="min-w-0 rounded-2xl border border-neutral-200 bg-neutral-50 p-4 dark:border-[var(--card-border)] dark:bg-white/5"
+                              >
+                                <h4 className="break-words text-sm font-semibold leading-6 text-neutral-900 dark:text-white">
+                                  {cert.title}
+                                </h4>
+
+                                <p className="mt-1 break-words text-xs leading-5 text-neutral-600 dark:text-neutral-400">
+                                  {cert.organization}
+                                </p>
+                              </motion.div>
+                            ))}
+                          </motion.div>
+                        </AnimatePresence>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Tablet / Desktop */}
+              <div className="relative hidden md:block">
+                <div className="absolute left-0 right-0 top-1/2 h-px -translate-y-1/2 bg-neutral-300 dark:bg-[var(--card-border)]" />
+
+                <div className="relative flex items-center justify-between gap-2 lg:gap-4">
+                  {certificationYears.map((year, index) => {
+                    const isActive = year === activeYear
+                    const isTop = index % 2 === 0
+
+                    return (
+                      <div key={year} className="relative flex flex-1 justify-center">
+                        <div className="relative h-[120px] w-full">
+                          <span
+                            className={`absolute left-1/2 h-5 w-px -translate-x-1/2 bg-neutral-300 dark:bg-[var(--card-border)] ${
+                              isTop ? "top-[calc(50%-20px)]" : "top-1/2"
+                            }`}
+                          />
+
+                          <span className="absolute left-1/2 top-1/2 z-[1] h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-neutral-300 bg-white dark:border-[var(--card-border)] dark:bg-[var(--background)]" />
+
+                          <button
+                            type="button"
+                            onClick={() => setActiveYear(year)}
+                            className={`absolute left-1/2 z-10 -translate-x-1/2 rounded-full border px-5 py-2.5 text-sm font-medium transition-all duration-300 ${
+                              isTop ? "top-0" : "bottom-0"
+                            } ${
+                              isActive
+                                ? "border-neutral-900 bg-neutral-900 text-white shadow-[0_0_0_4px_rgba(23,23,23,0.06)] dark:border-white dark:bg-white dark:text-black dark:shadow-[0_0_0_4px_rgba(255,255,255,0.06)]"
+                                : "border-neutral-200 bg-white text-neutral-700 hover:border-neutral-300 hover:bg-neutral-50 dark:border-[var(--card-border)] dark:bg-[var(--background)] dark:text-neutral-400 dark:hover:text-white"
+                            }`}
+                          >
+                            {year}
+                          </button>
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Selected year label */}
+            <motion.div
+              key={activeYear}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
+              className="mb-5 hidden md:block"
+            >
+              <p className="text-sm font-medium text-neutral-600 dark:text-neutral-400">
+                {language === "es"
+                  ? `Certificaciones obtenidas en ${activeYear}`
+                  : `Certifications earned in ${activeYear}`}
+              </p>
+            </motion.div>
+
+            {/* Cards */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeYear}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.28, ease: "easeOut" }}
+                className="hidden grid-cols-1 gap-4 md:grid md:grid-cols-2"
+              >
+                {filteredCertifications.map((cert, index) => (
+                  <motion.div
+                    key={`${cert.title}-${cert.year}`}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.22,
+                      delay: index * 0.04,
+                      ease: "easeOut",
+                    }}
+                    className="min-w-0 rounded-2xl border border-neutral-200 bg-neutral-50 p-4 sm:p-5 dark:border-[var(--card-border)] dark:bg-white/5"
+                  >
+                    <div className="flex items-start gap-3">
+                      <div className="min-w-0">
+                        <h4 className="break-words text-sm font-semibold leading-6 text-neutral-900 dark:text-white sm:text-base">
+                          {cert.title}
+                        </h4>
+
+                        <p className="mt-1 break-words text-sm text-neutral-600 dark:text-neutral-400">
+                          {cert.organization}
+                        </p>
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
           {/* Educación */}
-          <div className="rounded-[28px] p-6 sm:p-8 ">
+          <div className="rounded-[28px] p-6 sm:p-8">
             <div className="mb-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500 dark:text-neutral-400">
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-600 dark:text-neutral-400">
                 {language === "es" ? "Educación" : "Education"}
               </p>
 
@@ -247,26 +415,26 @@ export default function AboutPage({ language }: AboutPageProps) {
               {education.map((item, index) => (
                 <div
                   key={`${item.titleEs}-${index}`}
-                  className="rounded-2xl border border-[var(--card-border)] bg-black/5 p-5 dark:bg-white/5"
+                  className="rounded-2xl border border-neutral-200 bg-neutral-50 p-5 dark:border-[var(--card-border)] dark:bg-white/5"
                 >
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                     <div>
                       <h4 className="text-lg font-semibold text-neutral-900 dark:text-white">
                         {language === "es" ? item.titleEs : item.titleEn}
                       </h4>
-                      <p className="text-sm text-neutral-500 dark:text-neutral-400">
+                      <p className="text-sm text-neutral-600 dark:text-neutral-400">
                         {language === "es"
                           ? item.institutionEs
                           : item.institutionEn}
                       </p>
                     </div>
 
-                    <span className="text-sm text-neutral-500 dark:text-neutral-400">
+                    <span className="text-sm text-neutral-600 dark:text-neutral-400">
                       {language === "es" ? item.periodEs : item.periodEn}
                     </span>
                   </div>
 
-                  <p className="mt-4 leading-7 text-neutral-600 dark:text-neutral-300">
+                  <p className="mt-4 leading-7 text-neutral-700 dark:text-neutral-300">
                     {language === "es"
                       ? item.descriptionEs
                       : item.descriptionEn}

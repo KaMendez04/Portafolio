@@ -3,6 +3,7 @@ import { useEffect, useState } from "react"
 import Container from "@/shared/layout/Container"
 import type { Language } from "@/shared/hooks/useLanguage"
 import { useGithubProjects } from "@/shared/hooks/useGitHubProjects"
+import ContactSection from "../shared/components/ContactSection"
 
 type ProjectsPageProps = {
   language: Language
@@ -270,6 +271,8 @@ export default function ProjectsPage({ language }: ProjectsPageProps) {
               })
             )}
           </motion.div>
+
+          <ContactSection language={language} />
         </div>
       </Container>
     </section>
