@@ -71,6 +71,19 @@ export const experience = [
       "Brindo tutorías en cursos de matemática y programación como Matemática para Informática, Cálculo, Álgebra Lineal y Fundamentos de Informática. Apoyo a estudiantes en resolución de problemas, pensamiento lógico y desarrollo de programas en C++.",
     descriptionEn:
       "Provide tutoring in mathematics and programming courses such as Mathematics for Computer Science, Calculus, Linear Algebra and Computer Science fundamentals. Support students in problem solving, logical thinking and C++ programming.",
+  },
+
+  {
+    titleEs: "Practicante en Municipalidad de Hojancha",
+    titleEn: "Intern at Hojancha Municipality",
+    companyEs: "Municipalidad de Hojancha",
+    companyEn: "Hojancha Municipality",
+    periodEs: "Oct 2022 – Nov 2022",
+    periodEn: "Oct 2022 – Nov 2022",
+    descriptionEs:
+      "Participé en actividades de apoyo administrativo, además del soporte técnico y preventivo de equipos informáticos. Colaboré en la implementación de soluciones tecnológicas para mejorar la eficiencia operativa.",
+    descriptionEn:
+      "Participated in administrative support activities, as well as technical and preventive support for computer equipment. Collaborated in implementing technological solutions to improve operational efficiency.",
   }
 ]
 
