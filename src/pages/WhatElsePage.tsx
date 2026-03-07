@@ -8,11 +8,10 @@ type WhatElsePageProps = {
 
 export default function WhatElsePage({ language }: WhatElsePageProps) {
   return (
-    <section className="pb-16 pt-16 sm:pt-20">
+    <section className="pb-16 pt-28 sm:pt-32 lg:pt-36">
       <Container>
         <SectionTitle
           eyebrow={language === "es" ? "Más sobre mí" : "More about me"}
-          title={language === "es" ? "Más allá del código" : "Beyond code"}
           description={
             language === "es"
               ? "Aquí pondremos tu emprendimiento artístico, tu experiencia como tutora y tus intereses personales."

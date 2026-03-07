@@ -31,7 +31,7 @@ export default function ProjectsPage({ language }: ProjectsPageProps) {
   }, [])
 
   return (
-    <section className="pb-0 pt-4 sm:pt-8 lg:pt-10">
+    <section className="pb-0 pt-28 sm:pt-32 lg:pt-36">
       <Container>
         {/* Hero / intro */}
         <div className="mx-auto mb-24 grid max-w-5xl items-center gap-8 sm:mb-20 sm:gap-6 lg:mb-16 lg:grid-cols-[340px_1fr]">

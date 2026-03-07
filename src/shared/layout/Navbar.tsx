@@ -118,7 +118,7 @@ export default function Navbar({
   return (
     <motion.header
       ref={navbarRef}
-      className="fixed inset-x-0 top-0 z-50"
+      className="fixed inset-x-0 top-4 z-50"
       initial={{ y: 0 }}
       animate={{ y: isVisible ? 0 : -120 }}
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
@@ -130,7 +130,7 @@ export default function Navbar({
           transition={{ duration: 0.4 }}
           className="relative"
         >
-          <div className="rounded-[28px] border border-black/10 bg-white/85 px-4 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.05)] backdrop-blur-xl dark:border-white/10 dark:bg-neutral-950/80 sm:px-5 lg:px-7">
+          <div className="rounded-[28px] border border-black/10 bg-white/85 px-4 py-3  backdrop-blur-xl dark:border-white/10 dark:bg-neutral-950/80 sm:px-5 lg:px-7">
             <div className="grid grid-cols-[auto_1fr_auto] items-center gap-3 md:gap-6">
               {/* Left: logo */}
               <div className="flex items-center">

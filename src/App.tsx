@@ -4,8 +4,6 @@ import Footer from "@/shared/layout/Footer"
 import ProjectsPage from "@/pages/ProjectsPage"
 import AboutPage from "@/pages/AboutPage"
 import WhatElsePage from "@/pages/WhatElsePage"
-import CvPage from "@/pages/CvPage"
-
 import { useLanguage } from "@/shared/hooks/useLanguage"
 import { useTheme } from "./shared/hooks/useTheme"
 
@@ -27,7 +25,6 @@ export default function App() {
           <Route path="/" element={<ProjectsPage language={language} />} />
           <Route path="/about" element={<AboutPage language={language} />} />
           <Route path="/what-else" element={<WhatElsePage language={language} />} />
-          <Route path="/cv" element={<CvPage language={language} />} />
         </Routes>
       </main>
 
