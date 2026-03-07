@@ -1,192 +1,301 @@
 import { motion } from "motion/react"
 import { useState } from "react"
-import Container from "@/shared/layout/Container"
 import type { Language } from "@/shared/hooks/useLanguage"
 
 type ContactSectionProps = {
   language: Language
 }
 
-type FormState = "idle" | "loading" | "success" | "error"
+type FormData = {
+  name: string
+  email: string
+  message: string
+}
+
+type FormErrors = {
+  name: string
+  email: string
+  message: string
+}
+
+const initialFormData: FormData = {
+  name: "",
+  email: "",
+  message: "",
+}
+
+const initialErrors: FormErrors = {
+  name: "",
+  email: "",
+  message: "",
+}
 
 export default function ContactSection({ language }: ContactSectionProps) {
-  const [formState, setFormState] = useState<FormState>("idle")
-  const [form, setForm] = useState({ name: "", email: "", message: "" })
+  const isEs = language === "es"
 
-  const t = {
-    badge:       language === "es" ? "Contacto"             : "Contact",
-    title:       language === "es" ? "Hablemos"             : "Let's talk",
-    subtitle:    language === "es"
-      ? "¿Tienes un proyecto en mente o simplemente quieres saludar? Escríbeme y te respondo pronto."
-      : "Have a project in mind or just want to say hi? Send me a message and I'll get back to you soon.",
-    name:        language === "es" ? "Nombre"               : "Name",
-    namePh:      language === "es" ? "Tu nombre"            : "Your name",
-    email:       language === "es" ? "Correo electrónico"   : "Email address",
-    emailPh:     language === "es" ? "tu@correo.com"        : "you@email.com",
-    message:     language === "es" ? "Mensaje"              : "Message",
-    messagePh:   language === "es" ? "¿En qué puedo ayudarte?" : "How can I help you?",
-    send:        language === "es" ? "Enviar mensaje"        : "Send message",
-    sending:     language === "es" ? "Enviando..."           : "Sending...",
-    successTitle: language === "es" ? "¡Mensaje enviado!"   : "Message sent!",
-    successSub:  language === "es"
-      ? "Gracias por escribirme. Te responderé pronto."
-      : "Thanks for reaching out. I'll get back to you soon.",
-    errorMsg:    language === "es"
-      ? "Ocurrió un error. Por favor intenta de nuevo."
-      : "Something went wrong. Please try again.",
+  const [formData, setFormData] = useState<FormData>(initialFormData)
+  const [errors, setErrors] = useState<FormErrors>(initialErrors)
+  const [sent, setSent] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  const nameRegex = /^[A-Za-zÁÉÍÓÚáéíóúÑñÜü\s]+$/
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+  const validateField = (name: keyof FormData, value: string) => {
+    const trimmedValue = value.trim()
+
+    switch (name) {
+      case "name":
+        if (!trimmedValue) {
+          return isEs ? "El nombre es obligatorio." : "Name is required."
+        }
+        if (!nameRegex.test(trimmedValue)) {
+          return isEs
+            ? "El nombre solo puede contener letras y espacios."
+            : "Name can only contain letters and spaces."
+        }
+        return ""
+
+      case "email":
+        if (!trimmedValue) {
+          return isEs ? "El correo es obligatorio." : "Email is required."
+        }
+        if (!emailRegex.test(trimmedValue)) {
+          return isEs
+            ? "Ingresa un correo electrónico válido."
+            : "Enter a valid email address."
+        }
+        return ""
+
+      case "message":
+        if (!trimmedValue) {
+          return isEs ? "El mensaje es obligatorio." : "Message is required."
+        }
+        return ""
+
+      default:
+        return ""
+    }
   }
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
+  const validateForm = () => {
+    const newErrors: FormErrors = {
+      name: validateField("name", formData.name),
+      email: validateField("email", formData.email),
+      message: validateField("message", formData.message),
+    }
+
+    setErrors(newErrors)
+
+    return !newErrors.name && !newErrors.email && !newErrors.message
   }
 
-  const handleSubmit = async (e: React.MouseEvent<HTMLButtonElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target
+
+    let newValue = value
+
+    if (name === "name") {
+      newValue = value.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñÜü\s]/g, "")
+    }
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: newValue,
+    }))
+
+    setErrors((prev) => ({
+      ...prev,
+      [name]: validateField(name as keyof FormData, newValue),
+    }))
+
+    if (sent) {
+      setSent(false)
+    }
+  }
+
+  const handleBlur = (
+    e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target
+
+    setErrors((prev) => ({
+      ...prev,
+      [name]: validateField(name as keyof FormData, value),
+    }))
+  }
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    if (!form.name || !form.email || !form.message) return
-    setFormState("loading")
+
+    setSent(false)
+
+    const isValid = validateForm()
+    if (!isValid) return
 
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      })
+      setIsSubmitting(true)
 
-      if (!res.ok) throw new Error("Failed")
-      setFormState("success")
-      setForm({ name: "", email: "", message: "" })
-    } catch {
-      setFormState("error")
+      // Aquí va tu lógica real de envío
+      console.log("Formulario enviado:", formData)
+
+      setSent(true)
+      setFormData(initialFormData)
+      setErrors(initialErrors)
+    } catch (error) {
+      console.error("Error al enviar el formulario:", error)
+    } finally {
+      setIsSubmitting(false)
     }
   }
 
   return (
-    <section className="pb-28 pt-24 sm:pt-28 lg:pt-32">
-      <Container>
+    <section className="mt-24 pb-16 pt-8 sm:mt-28 lg:mt-32">
+      <div className="mx-auto max-w-3xl">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55 }}
-          className="mx-auto max-w-2xl"
+          initial={{ opacity: 0, y: 26 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: "easeOut" }}
+          className="mb-10 text-center"
         >
-          {/* Header */}
-          <div className="mb-12 text-center">
-            <span className="rounded-full border px-3 py-1 text-xs font-medium uppercase tracking-[0.25em] text-neutral-500 dark:text-neutral-400">
-              {t.badge}
-            </span>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-neutral-950 sm:text-4xl dark:text-white">
-              {t.title}
-            </h2>
-            <p className="mt-4 text-sm text-neutral-600 sm:text-base dark:text-neutral-300">
-              {t.subtitle}
-            </p>
+          <span className="rounded-full border px-3 py-1 text-xs font-medium uppercase tracking-[0.25em] text-neutral-500 dark:text-neutral-400">
+            {isEs ? "Contacto" : "Contact"}
+          </span>
+
+          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-neutral-950 sm:text-4xl dark:text-white">
+            {isEs ? "Hablemos" : "Let's talk"}
+          </h2>
+
+          <p className="mt-4 text-sm text-neutral-600 sm:text-base dark:text-neutral-300">
+            {isEs
+              ? "Si deseas ponerte en contacto conmigo, puedes dejarme un mensaje aquí."
+              : "If you'd like to get in touch, you can leave me a message here."}
+          </p>
+        </motion.div>
+
+        <motion.form
+          onSubmit={handleSubmit}
+          initial={{ opacity: 0, y: 26 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="space-y-5 rounded-[28px] border border-[var(--card-border)] bg-[var(--card)] p-6 shadow-sm sm:p-8"
+          noValidate
+        >
+          <div>
+            <label
+              htmlFor="name"
+              className="mb-2 block text-sm font-medium text-neutral-800 dark:text-neutral-200"
+            >
+              {isEs ? "Nombre" : "Name"}
+            </label>
+
+            <input
+              id="name"
+              name="name"
+              type="text"
+              value={formData.name}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              placeholder={isEs ? "Tu nombre" : "Your name"}
+              className={`w-full rounded-2xl border bg-transparent px-4 py-3 text-sm outline-none transition ${
+                errors.name
+                  ? "border-red-500 focus:border-red-500"
+                  : "border-black/10 focus:border-neutral-400 dark:border-white/10 dark:focus:border-white/30"
+              } text-neutral-900 placeholder:text-neutral-400 dark:text-white dark:placeholder:text-neutral-500`}
+            />
+
+            {errors.name && (
+              <p className="mt-2 text-sm text-red-500">{errors.name}</p>
+            )}
           </div>
 
-          {/* Success state */}
-          {formState === "success" ? (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.4 }}
-              className="rounded-[28px] border border-[var(--card-border)] bg-[var(--card)] p-10 text-center"
+          <div>
+            <label
+              htmlFor="email"
+              className="mb-2 block text-sm font-medium text-neutral-800 dark:text-neutral-200"
             >
-              {/* Checkmark */}
-              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-neutral-950 dark:bg-white">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="28"
-                  height="28"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="text-white dark:text-neutral-950"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-              </div>
-              <h3 className="text-xl font-semibold text-neutral-950 dark:text-white">
-                {t.successTitle}
-              </h3>
-              <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300">{t.successSub}</p>
-              <button
-                onClick={() => setFormState("idle")}
-                className="mt-6 text-xs font-medium text-neutral-500 underline-offset-4 hover:underline dark:text-neutral-400"
-              >
-                {language === "es" ? "Enviar otro mensaje" : "Send another message"}
-              </button>
-            </motion.div>
-          ) : (
-            /* Form */
-            <div className="rounded-[28px] border border-[var(--card-border)] bg-[var(--card)] p-8 sm:p-10">
-              <div className="space-y-5">
-                {/* Name */}
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
-                      {t.name}
-                    </label>
-                    <input
-                      type="text"
-                      name="name"
-                      value={form.name}
-                      onChange={handleChange}
-                      placeholder={t.namePh}
-                      className="w-full rounded-xl border border-black/10 bg-transparent px-4 py-3 text-sm text-neutral-900 placeholder-neutral-400 outline-none transition focus:border-neutral-400 dark:border-white/10 dark:text-white dark:placeholder-neutral-500 dark:focus:border-white/30"
-                    />
-                  </div>
+              {isEs ? "Correo electrónico" : "Email"}
+            </label>
 
-                  {/* Email */}
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
-                      {t.email}
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      value={form.email}
-                      onChange={handleChange}
-                      placeholder={t.emailPh}
-                      className="w-full rounded-xl border border-black/10 bg-transparent px-4 py-3 text-sm text-neutral-900 placeholder-neutral-400 outline-none transition focus:border-neutral-400 dark:border-white/10 dark:text-white dark:placeholder-neutral-500 dark:focus:border-white/30"
-                    />
-                  </div>
-                </div>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              value={formData.email}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              placeholder={isEs ? "tucorreo@email.com" : "youremail@email.com"}
+              className={`w-full rounded-2xl border bg-transparent px-4 py-3 text-sm outline-none transition ${
+                errors.email
+                  ? "border-red-500 focus:border-red-500"
+                  : "border-black/10 focus:border-neutral-400 dark:border-white/10 dark:focus:border-white/30"
+              } text-neutral-900 placeholder:text-neutral-400 dark:text-white dark:placeholder:text-neutral-500`}
+            />
 
-                {/* Message */}
-                <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
-                    {t.message}
-                  </label>
-                  <textarea
-                    name="message"
-                    value={form.message}
-                    onChange={handleChange}
-                    placeholder={t.messagePh}
-                    rows={5}
-                    className="w-full resize-none rounded-xl border border-black/10 bg-transparent px-4 py-3 text-sm text-neutral-900 placeholder-neutral-400 outline-none transition focus:border-neutral-400 dark:border-white/10 dark:text-white dark:placeholder-neutral-500 dark:focus:border-white/30"
-                  />
-                </div>
+            {errors.email && (
+              <p className="mt-2 text-sm text-red-500">{errors.email}</p>
+            )}
+          </div>
 
-                {/* Error */}
-                {formState === "error" && (
-                  <p className="text-xs text-red-500">{t.errorMsg}</p>
-                )}
+          <div>
+            <label
+              htmlFor="message"
+              className="mb-2 block text-sm font-medium text-neutral-800 dark:text-neutral-200"
+            >
+              {isEs ? "Mensaje" : "Message"}
+            </label>
 
-                {/* Submit */}
-                <button
-                  onClick={handleSubmit}
-                  disabled={formState === "loading"}
-                  className="w-full rounded-xl bg-neutral-950 px-6 py-3.5 text-sm font-medium text-white transition hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200"
-                >
-                  {formState === "loading" ? t.sending : t.send}
-                </button>
-              </div>
-            </div>
-          )}
-        </motion.div>
-      </Container>
+            <textarea
+              id="message"
+              name="message"
+              rows={6}
+              value={formData.message}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              placeholder={
+                isEs ? "Escribe tu mensaje aquí..." : "Write your message here..."
+              }
+              className={`w-full resize-none rounded-2xl border bg-transparent px-4 py-3 text-sm outline-none transition ${
+                errors.message
+                  ? "border-red-500 focus:border-red-500"
+                  : "border-black/10 focus:border-neutral-400 dark:border-white/10 dark:focus:border-white/30"
+              } text-neutral-900 placeholder:text-neutral-400 dark:text-white dark:placeholder:text-neutral-500`}
+            />
+
+            {errors.message && (
+              <p className="mt-2 text-sm text-red-500">{errors.message}</p>
+            )}
+          </div>
+
+          <div className="flex flex-col items-start gap-3">
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="inline-flex items-center justify-center rounded-full bg-neutral-950 px-6 py-3 text-sm font-medium text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-white dark:text-neutral-950"
+            >
+              {isSubmitting
+                ? isEs
+                  ? "Enviando..."
+                  : "Sending..."
+                : isEs
+                ? "Enviar mensaje"
+                : "Send message"}
+            </button>
+
+            {sent && (
+              <p className="text-sm text-green-600 dark:text-green-400">
+                {isEs
+                  ? "Mensaje enviado correctamente."
+                  : "Message sent successfully."}
+              </p>
+            )}
+          </div>
+        </motion.form>
+      </div>
     </section>
   )
 }

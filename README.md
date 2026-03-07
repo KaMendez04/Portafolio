@@ -1,75 +1,108 @@
-# React + TypeScript + Vite
+# 💻 Krystel Salazar — Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+<p align="center">
+  <img src="public/preview.png" width="900" alt="Portfolio Preview" />
+</p>
 
-Currently, two official plugins are available:
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white" alt="React" />
+  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/TailwindCSS-3-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Framer_Motion-Animations-000000?logo=framer&logoColor=white" alt="Framer Motion" />
+  <img src="https://img.shields.io/badge/Vite-Build_Tool-646CFF?logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/Deploy-Vercel-000000?logo=vercel&logoColor=white" alt="Vercel" />
+  <img src="https://img.shields.io/badge/Status-Active-22C55E" alt="Status" />
+</p>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+<p align="center">
+  Personal developer portfolio built to showcase my projects, technical skills, creativity, and experience as a Systems Engineering student and frontend-focused web developer.
+</p>
 
-## React Compiler
+---
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+## 🌐 Live Demo
 
-## Expanding the ESLint configuration
+- **Portfolio:** `https://your-domain.dev`
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+> Replace the link above with your real deployed domain.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## ✨ Features
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- Responsive design for desktop, tablet, and mobile
+- Light / Dark mode
+- Spanish / English support
+- Smooth animations and transitions
+- Dynamic GitHub project integration
+- Modern and clean UI
+- Contact section with form validation
+- Creative section to showcase my artistic side
+- Structured About section with education, skills, and experience
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🧠 About the Project
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+This portfolio was created as a space to present who I am, how I work, and the kind of projects I build.
 
+It reflects my interest in:
 
+- frontend development
+- responsive interfaces
+- clean visual design
+- user experience
+- continuous learning
+- combining creativity with technology
+
+Beyond showing projects, this website is also meant to communicate my professional profile in a clear, polished, and memorable way for recruiters, collaborators, and potential opportunities.
+
+---
+
+## 🛠 Tech Stack
+
+### Frontend
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+
+### UI / Animation
+- Framer Motion
+- Lucide React
+
+### Data / Integrations
+- GitHub API
+
+### Deployment
+- Vercel
+
+---
+
+## 📂 Project Structure
+
+```txt
+src
+│
+├── pages
+│   ├── ProjectsPage.tsx
+│   ├── AboutPage.tsx
+│   └── WhatElsePage.tsx
+│
+├── shared
+│   ├── components
+│   │   └── ContactSection.tsx
+│   │
+│   ├── hooks
+│   │   ├── useLanguage.ts
+│   │   └── useGitHubProjects.ts
+│   │
+│   ├── layout
+│   │   └── Container.tsx
+│   │
+│   └── data
+│       ├── about.ts
+│       └── artPhotos.ts
+│
+├── assets
+└── main.tsx
