@@ -1,6 +1,7 @@
 import { motion } from "motion/react"
 import { useState } from "react"
 import type { Language } from "@/shared/hooks/useLanguage"
+import { supabase } from "@/lib/supabaseClient"
 
 type ContactSectionProps = {
   language: Language
