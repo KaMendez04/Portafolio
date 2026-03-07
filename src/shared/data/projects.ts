@@ -29,7 +29,7 @@ export const projectMeta: Record<string, ProjectMeta> = {
       "Administrative system for the internal management of the Cámara de Ganaderos de Hojancha, focused on organization, control, and operational efficiency.",
     tech: ["React", "TypeScript", "Tailwind", "Node.js", "NestJS", "MySQL"],
     image:
-      "https://res.cloudinary.com/dozwkwkvj/image/upload/v1772774223/Screenshot_2026-03-05_231633_mlyxyn.png",
+      "https://res.cloudinary.com/dozwkwkvj/image/upload/v1772900814/WhatsApp_Image_2026-03-07_at_7.17.09_AM_ow221v.jpg",
       
   },
 
@@ -41,7 +41,7 @@ export const projectMeta: Record<string, ProjectMeta> = {
       "Frontend for the digital platform of the Cámara de Ganaderos de Hojancha, designed to provide a clear, modern, and functional visual experience.",
     tech: ["React", "TypeScript", "Tailwind", "Node.js", "NestJS", "MySQL"],
     image:
-      "https://res.cloudinary.com/dozwkwkvj/image/upload/v1772774410/Screenshot_2026-03-05_231953_tq0ofu.png",
+      "https://res.cloudinary.com/dozwkwkvj/image/upload/v1772900815/WhatsApp_Image_2026-03-07_at_7.16.59_AM_yvwfzr.jpg",
     demoUrl: "https://www.camaraganaderoshojancha.cloud/"
     },
 
@@ -53,7 +53,7 @@ export const projectMeta: Record<string, ProjectMeta> = {
       "Website focused on showcasing crafts and visual content through an attractive presentation and a carefully designed structure.",
     tech: ["React", "CSS", "JavaScript"],
     image:
-      "https://res.cloudinary.com/dozwkwkvj/image/upload/v1772774286/Screenshot_2026-03-05_231748_wakgy7.png",
+      "https://res.cloudinary.com/dozwkwkvj/image/upload/v1772901066/Screenshot_2026-03-07_103021_olf2fx.png",
     demoUrl: "https://artesanias-guapinol.vercel.app/"
   },
 
@@ -65,7 +65,7 @@ export const projectMeta: Record<string, ProjectMeta> = {
       "Frontend application developed as part of an academic project, with emphasis on structure, interaction, and user experience.",
     tech: ["React", "TypeScript", "Tailwind"],
     image:
-      "https://res.cloudinary.com/dozwkwkvj/image/upload/v1772777123/ChatGPT_Image_6_mar_2026_00_05_06_tcsic5.png",
+      "https://res.cloudinary.com/dozwkwkvj/image/upload/v1772900814/WhatsApp_Image_2026-03-07_at_7.17.37_AM_rvuhtw.jpg",
   },
 
   "StroopGame-Frontend": {
@@ -76,6 +76,6 @@ export const projectMeta: Record<string, ProjectMeta> = {
       "Frontend interface for an interactive game based on the Stroop effect, focused on visual clarity and dynamic interaction.",
     tech: ["React", "TypeScript", "Tailwind"],
     image:
-      "https://res.cloudinary.com/dozwkwkvj/image/upload/v1772777123/ChatGPT_Image_6_mar_2026_00_05_06_tcsic5.png",
+      "https://res.cloudinary.com/dozwkwkvj/image/upload/v1772900815/WhatsApp_Image_2026-03-07_at_7.16.38_AM_cow9fb.jpg",
   },
 }
