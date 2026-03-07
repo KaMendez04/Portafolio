@@ -14,6 +14,12 @@ type AboutPageProps = {
   language: Language
 }
 
+const fadeUp = {
+  initial: { opacity: 0, y: 28 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.2 },
+}
+
 export default function AboutPage({ language }: AboutPageProps) {
   const professionalSummary =
     language === "es"
@@ -35,11 +41,21 @@ export default function AboutPage({ language }: AboutPageProps) {
   return (
     <section className="pb-16 pt-28 sm:pt-32 lg:pt-36">
       <Container>
-        <div className="mx-auto mt-12 max-w-5xl space-y-8">
+        <motion.div
+          className="mx-auto mt-12 max-w-5xl space-y-8"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5 }}
+        >
           {/* Foto + Summary */}
           <div className="grid gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
-            <div className="rounded-[28px] p-4">
-              <div className="overflow-hidden rounded-[24px] border border-neutral-200 bg-neutral-50 dark:border-[var(--card-border)] dark:bg-white/5">
+            <motion.div
+              {...fadeUp}
+              transition={{ duration: 0.65, ease: "easeOut" }}
+              whileHover={{ y: -4 }}
+              className="rounded-[28px] p-4"
+            >
+              <div className="group overflow-hidden rounded-[24px] border border-neutral-200 bg-neutral-50 shadow-sm transition-shadow duration-300 hover:shadow-xl dark:border-[var(--card-border)] dark:bg-white/5">
                 <img
                   src="https://res.cloudinary.com/dozwkwkvj/image/upload/v1772850680/WhatsApp_Image_2026-03-06_at_3.42.51_PM_ug3ral.jpg"
                   alt={
@@ -47,30 +63,39 @@ export default function AboutPage({ language }: AboutPageProps) {
                       ? "Foto de Katheryn"
                       : "Katheryn profile photo"
                   }
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04] group-hover:brightness-105"
                 />
               </div>
-            </div>
+            </motion.div>
 
-            <div className="rounded-[28px] p-6 sm:p-8">
+            <motion.div
+              {...fadeUp}
+              transition={{ duration: 0.7, delay: 0.05, ease: "easeOut" }}
+              whileHover={{ y: -4 }}
+              className="rounded-[28px] p-6 sm:p-8"
+            >
               <div className="mb-6 flex flex-wrap gap-3">
-                <a
+                <motion.a
                   href="https://github.com/KaMendez04"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center rounded-full border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-800 transition hover:-translate-y-0.5 hover:border-neutral-300 hover:bg-neutral-50 dark:border-[var(--card-border)] dark:bg-transparent dark:text-white"
+                  whileHover={{ y: -2, scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="inline-flex items-center rounded-full border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-800 transition hover:border-neutral-300 hover:bg-neutral-50 dark:border-[var(--card-border)] dark:bg-transparent dark:text-white"
                 >
                   GitHub
-                </a>
+                </motion.a>
 
-                <a
+                <motion.a
                   href="https://www.linkedin.com/in/katheryn-mendezq"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center rounded-full border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-800 transition hover:-translate-y-0.5 hover:border-neutral-300 hover:bg-neutral-50 dark:border-[var(--card-border)] dark:bg-transparent dark:text-white"
+                  whileHover={{ y: -2, scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="inline-flex items-center rounded-full border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-800 transition hover:border-neutral-300 hover:bg-neutral-50 dark:border-[var(--card-border)] dark:bg-transparent dark:text-white"
                 >
                   LinkedIn
-                </a>
+                </motion.a>
               </div>
 
               <div>
@@ -90,11 +115,60 @@ export default function AboutPage({ language }: AboutPageProps) {
                   {professionalSummary}
                 </p>
               </div>
-            </div>
+            </motion.div>
           </div>
 
+          {/* Idiomas */}
+          <motion.div
+            {...fadeUp}
+            transition={{ duration: 0.65, ease: "easeOut" }}
+            whileHover={{ y: -4 }}
+            className="rounded-[28px] p-6 sm:p-8"
+          >
+            <div className="mb-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-600 dark:text-neutral-400">
+                {language === "es" ? "Idiomas" : "Languages"}
+              </p>
+
+              <h3 className="mt-3 text-2xl font-semibold tracking-tight text-neutral-900 dark:text-white">
+                {language === "es"
+                  ? "Comunicación y habilidades lingüísticas"
+                  : "Communication and language skills"}
+              </h3>
+
+              <p className="mt-3 max-w-xl text-sm leading-7 text-neutral-700 dark:text-neutral-300">
+                {language === "es"
+                  ? "Cuento con dominio nativo del español y un nivel de inglés intermedio avanzado (B2). Actualmente continúo fortaleciendo mis habilidades en el idioma para el ámbito profesional y tecnológico."
+                  : "I am a native Spanish speaker and have an upper-intermediate English level (B2). I am continuously improving my English skills for professional and technical environments."}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-3">
+              <motion.div
+                whileHover={{ y: -3, scale: 1.01 }}
+                className="flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-800 shadow-sm transition-shadow duration-300 hover:shadow-md dark:border-[var(--card-border)] dark:bg-white/5 dark:text-neutral-200"
+              >
+                {language === "es" ? "Español, Nativo" : "Spanish, Native"}
+              </motion.div>
+
+              <motion.div
+                whileHover={{ y: -3, scale: 1.01 }}
+                className="flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-800 shadow-sm transition-shadow duration-300 hover:shadow-md dark:border-[var(--card-border)] dark:bg-white/5 dark:text-neutral-200"
+              >
+                {language === "es"
+                  ? "Inglés, B2 (intermedio avanzado)"
+                  : "English, B2 (Upper-Intermediate)"}
+              </motion.div>
+            </div>
+          </motion.div>
+
           {/* Habilidades técnicas */}
-          <div className="rounded-[28px] p-6 sm:p-8">
+          <motion.div
+            {...fadeUp}
+            transition={{ duration: 0.65, ease: "easeOut" }}
+            whileHover={{ y: -4 }}
+            className="rounded-[28px] p-6 sm:p-8"
+          >
             <div className="mb-6">
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-600 dark:text-neutral-400">
                 {language === "es" ? "Habilidades técnicas" : "Technical Skills"}
@@ -108,22 +182,36 @@ export default function AboutPage({ language }: AboutPageProps) {
             </div>
 
             <div className="flex flex-wrap gap-3">
-              {technicalSkills.map((skill) => (
-                <div
+              {technicalSkills.map((skill, index) => (
+                <motion.div
                   key={skill.name}
-                  className="flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-800 transition hover:-translate-y-0.5 hover:border-neutral-300 hover:bg-neutral-50 dark:border-[var(--card-border)] dark:bg-white/5 dark:text-neutral-200"
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.3,
+                    delay: index * 0.03,
+                    ease: "easeOut",
+                  }}
+                  whileHover={{ y: -3, scale: 1.02 }}
+                  className="flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-4 py-2 text-sm font-medium text-neutral-800 shadow-sm transition duration-300 hover:border-neutral-300 hover:bg-neutral-50 hover:shadow-md dark:border-[var(--card-border)] dark:bg-white/5 dark:text-neutral-200"
                 >
                   <skill.Icon className="h-5 w-5" />
                   <span className="text-neutral-800 dark:text-neutral-200">
                     {skill.name}
                   </span>
-                </div>
+                </motion.div>
               ))}
             </div>
-          </div>
+          </motion.div>
 
           {/* Experience */}
-          <div className="rounded-[28px] p-6 sm:p-8">
+          <motion.div
+            {...fadeUp}
+            transition={{ duration: 0.65, ease: "easeOut" }}
+            whileHover={{ y: -4 }}
+            className="rounded-[28px] p-6 sm:p-8"
+          >
             <div className="mb-6">
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-600 dark:text-neutral-400">
                 {language === "es" ? "Experiencia" : "Experience"}
@@ -138,9 +226,18 @@ export default function AboutPage({ language }: AboutPageProps) {
 
             <div className="space-y-5">
               {experience.map((item, index) => (
-                <div
+                <motion.div
                   key={`${item.titleEs}-${index}`}
-                  className="rounded-2xl border border-neutral-200 bg-neutral-50 p-5 dark:border-[var(--card-border)] dark:bg-white/5"
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    duration: 0.35,
+                    delay: index * 0.05,
+                    ease: "easeOut",
+                  }}
+                  whileHover={{ y: -4, scale: 1.01 }}
+                  className="rounded-2xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm transition-shadow duration-300 hover:shadow-lg dark:border-[var(--card-border)] dark:bg-white/5"
                 >
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                     <div>
@@ -162,13 +259,17 @@ export default function AboutPage({ language }: AboutPageProps) {
                       ? item.descriptionEs
                       : item.descriptionEn}
                   </p>
-                </div>
+                </motion.div>
               ))}
             </div>
-          </div>
+          </motion.div>
 
           {/* Certifications timeline by year */}
-          <div className="rounded-[28px] p-6 sm:p-8">
+          <motion.div
+            {...fadeUp}
+            transition={{ duration: 0.65, ease: "easeOut" }}
+            className="rounded-[28px] p-6 sm:p-8"
+          >
             <div className="mb-8">
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-600 dark:text-neutral-400">
                 {language === "es" ? "Certificaciones" : "Certifications"}
@@ -206,17 +307,19 @@ export default function AboutPage({ language }: AboutPageProps) {
                     <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-8 bg-gradient-to-t from-white to-transparent dark:from-[var(--background)]" />
 
                     <div className="relative max-h-[360px] overflow-y-auto pr-1 [scrollbar-width:thin]">
-                      <div className="absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-neutral-300 dark:bg-[var(--card-border)]" />
+                      <div className="absolute bottom-0 left-1/2 top-0 w-px -translate-x-1/2 bg-neutral-300 dark:bg-[var(--card-border)]" />
 
                       <div className="relative flex flex-col gap-4 py-2">
                         {certificationYears.map((year) => {
                           const isActive = year === activeYear
 
                           return (
-                            <button
+                            <motion.button
                               key={year}
                               type="button"
                               onClick={() => setActiveYear(year)}
+                              whileHover={{ scale: 1.04 }}
+                              whileTap={{ scale: 0.97 }}
                               className="relative flex h-[52px] items-center justify-center"
                             >
                               <span
@@ -236,7 +339,7 @@ export default function AboutPage({ language }: AboutPageProps) {
                               >
                                 {year}
                               </span>
-                            </button>
+                            </motion.button>
                           )
                         })}
                       </div>
@@ -283,7 +386,8 @@ export default function AboutPage({ language }: AboutPageProps) {
                                   delay: index * 0.04,
                                   ease: "easeOut",
                                 }}
-                                className="min-w-0 rounded-2xl border border-neutral-200 bg-neutral-50 p-4 dark:border-[var(--card-border)] dark:bg-white/5"
+                                whileHover={{ y: -3, scale: 1.01 }}
+                                className="min-w-0 rounded-2xl border border-neutral-200 bg-neutral-50 p-4 shadow-sm transition-shadow duration-300 hover:shadow-md dark:border-[var(--card-border)] dark:bg-white/5"
                               >
                                 <h4 className="break-words text-sm font-semibold leading-6 text-neutral-900 dark:text-white">
                                   {cert.title}
@@ -322,9 +426,11 @@ export default function AboutPage({ language }: AboutPageProps) {
 
                           <span className="absolute left-1/2 top-1/2 z-[1] h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-neutral-300 bg-white dark:border-[var(--card-border)] dark:bg-[var(--background)]" />
 
-                          <button
+                          <motion.button
                             type="button"
                             onClick={() => setActiveYear(year)}
+                            whileHover={{ scale: 1.05, y: -2 }}
+                            whileTap={{ scale: 0.97 }}
                             className={`absolute left-1/2 z-10 -translate-x-1/2 rounded-full border px-5 py-2.5 text-sm font-medium transition-all duration-300 ${
                               isTop ? "top-0" : "bottom-0"
                             } ${
@@ -334,7 +440,7 @@ export default function AboutPage({ language }: AboutPageProps) {
                             }`}
                           >
                             {year}
-                          </button>
+                          </motion.button>
                         </div>
                       </div>
                     )
@@ -378,7 +484,8 @@ export default function AboutPage({ language }: AboutPageProps) {
                       delay: index * 0.04,
                       ease: "easeOut",
                     }}
-                    className="min-w-0 rounded-2xl border border-neutral-200 bg-neutral-50 p-4 sm:p-5 dark:border-[var(--card-border)] dark:bg-white/5"
+                    whileHover={{ y: -4, scale: 1.01 }}
+                    className="min-w-0 rounded-2xl border border-neutral-200 bg-neutral-50 p-4 shadow-sm transition-shadow duration-300 hover:shadow-md sm:p-5 dark:border-[var(--card-border)] dark:bg-white/5"
                   >
                     <div className="flex items-start gap-3">
                       <div className="min-w-0">
@@ -395,10 +502,15 @@ export default function AboutPage({ language }: AboutPageProps) {
                 ))}
               </motion.div>
             </AnimatePresence>
-          </div>
+          </motion.div>
 
           {/* Educación */}
-          <div className="rounded-[28px] p-6 sm:p-8">
+          <motion.div
+            {...fadeUp}
+            transition={{ duration: 0.65, ease: "easeOut" }}
+            whileHover={{ y: -4 }}
+            className="rounded-[28px] p-6 sm:p-8"
+          >
             <div className="mb-6">
               <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-600 dark:text-neutral-400">
                 {language === "es" ? "Educación" : "Education"}
@@ -413,9 +525,18 @@ export default function AboutPage({ language }: AboutPageProps) {
 
             <div className="space-y-5">
               {education.map((item, index) => (
-                <div
+                <motion.div
                   key={`${item.titleEs}-${index}`}
-                  className="rounded-2xl border border-neutral-200 bg-neutral-50 p-5 dark:border-[var(--card-border)] dark:bg-white/5"
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    duration: 0.35,
+                    delay: index * 0.05,
+                    ease: "easeOut",
+                  }}
+                  whileHover={{ y: -4, scale: 1.01 }}
+                  className="rounded-2xl border border-neutral-200 bg-neutral-50 p-5 shadow-sm transition-shadow duration-300 hover:shadow-lg dark:border-[var(--card-border)] dark:bg-white/5"
                 >
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                     <div>
@@ -439,11 +560,11 @@ export default function AboutPage({ language }: AboutPageProps) {
                       ? item.descriptionEs
                       : item.descriptionEn}
                   </p>
-                </div>
+                </motion.div>
               ))}
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </Container>
     </section>
   )
