@@ -2,6 +2,7 @@ import { motion } from "motion/react"
 import { useState } from "react"
 import Container from "@/shared/layout/Container"
 import type { Language } from "@/shared/hooks/useLanguage"
+import { supabase } from "@/lib/supabaseClient"
 
 type ContactSectionProps = {
   language: Language
@@ -46,13 +47,11 @@ export default function ContactSection({ language }: ContactSectionProps) {
     setFormState("loading")
 
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+      const res = await supabase.functions.invoke("contact", {
+        body: form,
       })
 
-      if (!res.ok) throw new Error("Failed")
+      if (res.error) throw new Error("Failed")
       setFormState("success")
       setForm({ name: "", email: "", message: "" })
     } catch {
