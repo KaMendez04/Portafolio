@@ -6,6 +6,7 @@ import AboutPage from "@/pages/AboutPage"
 import WhatElsePage from "@/pages/WhatElsePage"
 import { useLanguage } from "@/shared/hooks/useLanguage"
 import { useTheme } from "./shared/hooks/useTheme"
+import Cursor from "./shared/components/Cursor"
 
 export default function App() {
   const { language, toggleLanguage } = useLanguage()
@@ -13,6 +14,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] transition-colors duration-300">
+      <Cursor/>
       <Navbar
         language={language}
         toggleLanguage={toggleLanguage}

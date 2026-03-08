@@ -29,7 +29,7 @@ export default function Navbar({
   const navItems = [
     { to: "/", labelEs: "Proyectos", labelEn: "Work" },
     { to: "/about", labelEs: "Acerca de mí", labelEn: "About" },
-    { to: "/what-else", labelEs: "Más sobre mí", labelEn: "Resume" },
+    { to: "/what-else", labelEs: "Más sobre mí", labelEn: "What Else?" },
   ]
 
   const langLabel = language === "es" ? "ENG" : "ESP"

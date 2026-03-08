@@ -3,7 +3,7 @@ import Container from "@/shared/layout/Container"
 import SectionTitle from "@/shared/ui/SectionTitle"
 import type { Language } from "@/shared/hooks/useLanguage"
 import { artImages } from "@/shared/data/artPhotos"
-import { Instagram } from "lucide-react"
+import { Hand, Heart, Instagram, Sparkles } from "lucide-react"
 
 type WhatElsePageProps = {
   language: Language
@@ -154,33 +154,77 @@ export default function WhatElsePage({ language }: WhatElsePageProps) {
             </div>
           </div>
 
-          {/* Mini cards */}
           <div className="grid gap-4 md:grid-cols-3">
             <motion.div
               {...fadeUp}
               transition={{ duration: 0.55, delay: 0.05 }}
-              whileHover={{ y: -4, scale: 1.01 }}
-              className="rounded-[22px] border border-[var(--card-border)] bg-[var(--card)] px-5 py-4 text-sm text-neutral-700 shadow-sm backdrop-blur-xl transition-shadow duration-300 hover:shadow-lg dark:text-neutral-300 sm:rounded-[24px]"
+              whileHover={{ y: -4, scale: 1.02 }}
+              className="group relative overflow-hidden rounded-[22px] border border-neutral-200 bg-white px-5 py-5 shadow-sm backdrop-blur-xl transition-all duration-300 hover:shadow-lg hover:border-amber-300/50 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-amber-500/30 sm:rounded-[24px]"
             >
-              {isEs ? "Piezas personalizadas" : "Custom pieces"}
+              {/* Shimmer effect */}
+              <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-full dark:via-white/10" />
+              
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-600 transition-colors duration-300 group-hover:bg-amber-200 dark:bg-amber-900/30 dark:text-amber-400 dark:group-hover:bg-amber-800/40">
+                  <Sparkles size={18} />
+                </div>
+                <div>
+                  <p className="text-sm font-medium text-neutral-800 dark:text-neutral-200">
+                    {isEs ? "Piezas personalizadas" : "Custom pieces"}
+                  </p>
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                    {isEs ? "Únicas para ti" : "Unique for you"}
+                  </p>
+                </div>
+              </div>
             </motion.div>
 
             <motion.div
               {...fadeUp}
               transition={{ duration: 0.55, delay: 0.1 }}
-              whileHover={{ y: -4, scale: 1.01 }}
-              className="rounded-[22px] border border-[var(--card-border)] bg-[var(--card)] px-5 py-4 text-sm text-neutral-700 shadow-sm backdrop-blur-xl transition-shadow duration-300 hover:shadow-lg dark:text-neutral-300 sm:rounded-[24px]"
+              whileHover={{ y: -4, scale: 1.02 }}
+              className="group relative overflow-hidden rounded-[22px] border border-neutral-200 bg-white px-5 py-5 shadow-sm backdrop-blur-xl transition-all duration-300 hover:shadow-lg hover:border-rose-300/50 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-rose-500/30 sm:rounded-[24px]"
             >
-              {isEs ? "Hecho a mano con detalle" : "Handmade with detail"}
+              {/* Shimmer effect */}
+              <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-full dark:via-white/10" />
+              
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rose-100 text-rose-600 transition-colors duration-300 group-hover:bg-rose-200 dark:bg-rose-900/30 dark:text-rose-400 dark:group-hover:bg-rose-800/40">
+                  <Hand size={18} />
+                </div>
+                <div>
+                  <p className="text-sm font-medium text-neutral-800 dark:text-neutral-200">
+                    {isEs ? "Hecho a mano" : "Handmade"}
+                  </p>
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                    {isEs ? "Con atención al detalle" : "With attention to detail"}
+                  </p>
+                </div>
+              </div>
             </motion.div>
 
             <motion.div
               {...fadeUp}
               transition={{ duration: 0.55, delay: 0.15 }}
-              whileHover={{ y: -4, scale: 1.01 }}
-              className="rounded-[22px] border border-[var(--card-border)] bg-[var(--card)] px-5 py-4 text-sm text-neutral-700 shadow-sm backdrop-blur-xl transition-shadow duration-300 hover:shadow-lg dark:text-neutral-300 sm:rounded-[24px]"
+              whileHover={{ y: -4, scale: 1.02 }}
+              className="group relative overflow-hidden rounded-[22px] border border-neutral-200 bg-white px-5 py-5 shadow-sm backdrop-blur-xl transition-all duration-300 hover:shadow-lg hover:border-indigo-300/50 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-indigo-500/30 sm:rounded-[24px]"
             >
-              {isEs ? "Arte con intención" : "Art with intention"}
+              {/* Shimmer effect */}
+              <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-1000 ease-out group-hover:translate-x-full dark:via-white/10" />
+              
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-indigo-600 transition-colors duration-300 group-hover:bg-indigo-200 dark:bg-indigo-900/30 dark:text-indigo-400 dark:group-hover:bg-indigo-800/40">
+                  <Heart size={18} />
+                </div>
+                <div>
+                  <p className="text-sm font-medium text-neutral-800 dark:text-neutral-200">
+                    {isEs ? "Arte con intención" : "Art with intention"}
+                  </p>
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                    {isEs ? "Creado con amor" : "Made with love"}
+                  </p>
+                </div>
+              </div>
             </motion.div>
           </div>
 
@@ -225,7 +269,7 @@ export default function WhatElsePage({ language }: WhatElsePageProps) {
                 autoPlay
                 muted
                 playsInline
-                className="h-[260px] w-[350px] rounded-[16px] object-cover transition duration-700 ease-out group-hover:scale-[1.04] group-hover:brightness-110"
+                className="h-[220px] w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04] group-hover:brightness-110 sm:h-[260px]"
               />
             </motion.div>
           </div>

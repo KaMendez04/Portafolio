@@ -100,9 +100,7 @@ export default function AboutPage({ language }: AboutPageProps) {
 
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.25em] text-neutral-600 dark:text-neutral-400">
-                  {language === "es"
-                    ? "Professional Summary"
-                    : "Professional Summary"}
+                  {language === "es" ? "Resumen profesional" : "Professional Summary"}
                 </p>
 
                 <h3 className="mt-3 text-2xl font-semibold tracking-tight text-neutral-900 dark:text-white sm:text-3xl">
@@ -303,13 +301,13 @@ export default function AboutPage({ language }: AboutPageProps) {
                 <div className="grid grid-cols-[68px_minmax(0,1fr)] gap-4">
                   {/* Left timeline column */}
                   <div className="relative">
-                    <div className="pointer-events-none absolute inset-x-0 top-0 z-30 h-6 bg-gradient-to-b from-white to-transparent dark:from-[var(--background)]" />
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-8 bg-gradient-to-t from-white to-transparent dark:from-[var(--background)]" />
+                    <div className="pointer-events-none absolute inset-x-0 top-0 z-30 h-6  " />
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-8 " />
 
-                    <div className="relative max-h-[360px] overflow-y-auto pr-1 [scrollbar-width:thin]">
+                    <div className="relative h-[400px] overflow-y-auto pr-1 [scrollbar-width:thin]">
                       <div className="absolute bottom-0 left-1/2 top-0 w-px -translate-x-1/2 bg-neutral-300 dark:bg-[var(--card-border)]" />
 
-                      <div className="relative flex flex-col gap-4 py-2">
+                        <div className="relative flex min-h-full flex-col justify-between py-2">
                         {certificationYears.map((year) => {
                           const isActive = year === activeYear
 
@@ -363,8 +361,8 @@ export default function AboutPage({ language }: AboutPageProps) {
                     </motion.div>
 
                     <div className="relative">
-                      <div className="pointer-events-none absolute inset-x-0 top-0 z-30 h-6 bg-gradient-to-b from-white to-transparent dark:from-[var(--background)]" />
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-8 bg-gradient-to-t from-white to-transparent dark:from-[var(--background)]" />
+                      <div className="pointer-events-none absolute inset-x-0 top-0 z-30 h-6 " />
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-8 " />
 
                       <div className="max-h-[360px] overflow-y-auto pr-1 [scrollbar-width:thin]">
                         <AnimatePresence mode="wait">

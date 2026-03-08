@@ -54,7 +54,6 @@ export const projectMeta: Record<string, ProjectMeta> = {
     tech: ["React", "CSS", "JavaScript"],
     image:
       "https://res.cloudinary.com/dozwkwkvj/image/upload/v1772901066/Screenshot_2026-03-07_103021_olf2fx.png",
-    demoUrl: "https://artesanias-guapinol.vercel.app/"
   },
 
   Progra4ProyectoFrontend: {
