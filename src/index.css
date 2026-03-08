@@ -76,3 +76,17 @@ h6 {
 ::selection {
   background: rgba(115, 115, 115, 0.18);
 }
+
+html,
+body,
+a,
+button,
+input,
+textarea,
+select,
+label,
+summary,
+[role="button"],
+[tabindex] {
+  cursor: none !important;
+}
