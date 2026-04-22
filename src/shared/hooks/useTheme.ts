@@ -22,13 +22,26 @@ export function useTheme() {
     localStorage.setItem(STORAGE_KEY, theme)
   }, [theme])
 
+  const applyThemeChange = (nextTheme: Theme) => {
+    setTheme(nextTheme)
+  }
+
   const toggleTheme = () => {
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"))
+    const nextTheme: Theme = theme === "dark" ? "light" : "dark"
+
+    if (!document.startViewTransition) {
+      applyThemeChange(nextTheme)
+      return
+    }
+
+    document.startViewTransition(() => {
+      applyThemeChange(nextTheme)
+    })
   }
 
   return {
     theme,
-    setTheme,
+    setTheme: applyThemeChange,
     toggleTheme,
     isDark: theme === "dark",
   }
