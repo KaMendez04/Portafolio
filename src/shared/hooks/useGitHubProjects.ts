@@ -11,6 +11,7 @@ export function useGithubProjects() { //
     "Artesan-as-Guapinol",
     "Progra4ProyectoFrontend",
     "StroopGame-Frontend",
+    "FollowTheCoin",
   ]
 
   useEffect(() => {

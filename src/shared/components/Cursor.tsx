@@ -49,7 +49,7 @@ export default function Cursor() {
         damping: 35,
         mass: 0.5,
       }}
-      className={`pointer-events-none fixed z-[9999] h-5 w-5 rounded-full border backdrop-blur-md transition-all duration-200
+      className={`pointer-events-none fixed z-[9999] h-5 w-5 rounded-full border backdrop-blur-md transition-all duration-200 max-md:hidden
         ${
           isHovering
             ? "border-neutral-900/60 bg-neutral-900/20 dark:border-white/60 dark:bg-white/20"

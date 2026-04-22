@@ -29,8 +29,7 @@ export const projectMeta: Record<string, ProjectMeta> = {
       "Administrative system for the internal management of the Cámara de Ganaderos de Hojancha, focused on organization, control, and operational efficiency.",
     tech: ["React", "TypeScript", "Tailwind", "Node.js", "NestJS", "MySQL"],
     image:
-      "https://res.cloudinary.com/dozwkwkvj/image/upload/v1772900814/WhatsApp_Image_2026-03-07_at_7.17.09_AM_ow221v.jpg",
-      
+      "/adminCGH.png",
   },
 
   CamaraGanaderosHojancha_Front: {
@@ -41,7 +40,7 @@ export const projectMeta: Record<string, ProjectMeta> = {
       "Frontend for the digital platform of the Cámara de Ganaderos de Hojancha, designed to provide a clear, modern, and functional visual experience.",
     tech: ["React", "TypeScript", "Tailwind", "Node.js", "NestJS", "MySQL"],
     image:
-      "https://res.cloudinary.com/dozwkwkvj/image/upload/v1772900815/WhatsApp_Image_2026-03-07_at_7.16.59_AM_yvwfzr.jpg",
+      "/informativaCGH.png",
     demoUrl: "https://www.camaraganaderoshojancha.cloud/"
     },
 
@@ -53,7 +52,7 @@ export const projectMeta: Record<string, ProjectMeta> = {
       "Website focused on showcasing crafts and visual content through an attractive presentation and a carefully designed structure.",
     tech: ["React", "CSS", "JavaScript"],
     image:
-      "https://res.cloudinary.com/dozwkwkvj/image/upload/v1772901066/Screenshot_2026-03-07_103021_olf2fx.png",
+      "/arteGuapinol.png",
   },
 
   Progra4ProyectoFrontend: {
@@ -77,4 +76,18 @@ export const projectMeta: Record<string, ProjectMeta> = {
     image:
       "https://res.cloudinary.com/dozwkwkvj/image/upload/v1772900815/WhatsApp_Image_2026-03-07_at_7.16.38_AM_cow9fb.jpg",
   },
+
+
+  "FollowTheCoin": {
+    title: "Follow the Coin",
+    descriptionEs:
+      "Juego interactivo donde los jugadores deben seguir la moneda en movimiento para ganar puntos.",
+    descriptionEn:
+      "Interactive game where players must follow the moving coin to score points.",
+    tech: ["Next.js", "TypeScript", "CSS"],
+    image:
+      "/followCoin.png",
+    demoUrl: "https://follow-the-coin.vercel.app/"
+  },
+
 }
