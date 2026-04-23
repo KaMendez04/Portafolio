@@ -79,7 +79,7 @@ export const projectMeta: Record<string, ProjectMeta> = {
 
 
   "FollowTheCoin": {
-    title: "Follow the Coin",
+    title: "Follow the Coin-En Proceso",
     descriptionEs:
       "Juego interactivo donde los jugadores deben seguir la moneda en movimiento para ganar puntos.",
     descriptionEn:
