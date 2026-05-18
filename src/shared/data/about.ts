@@ -227,4 +227,9 @@ export const certifications: Certification[] = [
     organization: "SCRUMstudy",
     year: "2025",
   },
+  {
+    title: "Cybersecurity Fundamentals",
+    organization: "Palo Alto Networks",
+    year: "2026",
+  },
 ]
