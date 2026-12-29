@@ -1,6 +1,9 @@
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 
 export type Language = "es" | "en"
+
+/** Texto en los dos idiomas del sitio */
+export type Localized = Record<Language, string>
 
 const STORAGE_KEY = "portfolio-language"
 
@@ -31,9 +34,14 @@ const dictionary = {
 
 export function useLanguage() {
   const [language, setLanguage] = useState<Language>(() => {
+    if (typeof window === "undefined") return "es"
     const saved = localStorage.getItem(STORAGE_KEY) as Language | null
     return saved === "en" ? "en" : "es"
   })
+
+  useEffect(() => {
+    document.documentElement.lang = language
+  }, [language])
 
   const toggleLanguage = () => {
     const next = language === "es" ? "en" : "es"

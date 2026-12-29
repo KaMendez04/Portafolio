@@ -1,108 +1,44 @@
-# 💻 Krystel Salazar — Developer Portfolio
+# Portafolio de Katheryn Méndez
 
-<p align="center">
-  <img src="public/preview.png" width="900" alt="Portfolio Preview" />
-</p>
+Sitio personal con mis proyectos, experiencia y arte: [katherynmendez.dev](https://www.katherynmendez.dev/)
 
-<p align="center">
-  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white" alt="React" />
-  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/TailwindCSS-3-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/Framer_Motion-Animations-000000?logo=framer&logoColor=white" alt="Framer Motion" />
-  <img src="https://img.shields.io/badge/Vite-Build_Tool-646CFF?logo=vite&logoColor=white" alt="Vite" />
-  <img src="https://img.shields.io/badge/Deploy-Vercel-000000?logo=vercel&logoColor=white" alt="Vercel" />
-  <img src="https://img.shields.io/badge/Status-Active-22C55E" alt="Status" />
-</p>
+Está en español e inglés, con modo claro y oscuro.
 
-<p align="center">
-  Personal developer portfolio built to showcase my projects, technical skills, creativity, and experience as a Systems Engineering student and frontend-focused web developer.
-</p>
+## Tecnologías
 
----
+React 19, TypeScript, Vite 7, Tailwind CSS 4, Motion y React Router 7. El formulario de contacto usa una función de Supabase llamada `contact`. Se publica en Vercel.
 
-## 🌐 Live Demo
+## Correrlo en tu computadora
 
-- **Portfolio:** `https://your-domain.dev`
+```bash
+npm install
+npm run dev
+```
 
-> Replace the link above with your real deployed domain.
+Para que funcione el formulario, crea un archivo `.env`:
 
----
+```
+VITE_SUPABASE_URL=
+VITE_SUPABASE_ANON_KEY=
+```
 
-## ✨ Features
+| Comando | Qué hace |
+|---|---|
+| `npm run dev` | Abre el sitio en modo desarrollo |
+| `npm run build` | Compila y genera el HTML de cada página y el sitemap |
+| `npm run lint` | Revisa el código |
+| `npm run preview` | Muestra la versión compilada |
 
-- Responsive design for desktop, tablet, and mobile
-- Light / Dark mode
-- Spanish / English support
-- Smooth animations and transitions
-- Dynamic GitHub project integration
-- Modern and clean UI
-- Contact section with form validation
-- Creative section to showcase my artistic side
-- Structured About section with education, skills, and experience
+## Dónde cambiar el contenido
 
----
+| Archivo | Contenido |
+|---|---|
+| `src/shared/data/projects.ts` | Proyectos |
+| `src/shared/data/about.ts` | Experiencia, estudios, idiomas, tecnologías y certificaciones |
+| `src/shared/data/artPhotos.ts` | Fotos de arte |
+| `src/shared/data/links.ts` | Correo y redes |
+| `src/shared/data/pageMeta.ts` | Título y descripción de cada página |
 
-## 🧠 About the Project
+## Contacto
 
-This portfolio was created as a space to present who I am, how I work, and the kind of projects I build.
-
-It reflects my interest in:
-
-- frontend development
-- responsive interfaces
-- clean visual design
-- user experience
-- continuous learning
-- combining creativity with technology
-
-Beyond showing projects, this website is also meant to communicate my professional profile in a clear, polished, and memorable way for recruiters, collaborators, and potential opportunities.
-
----
-
-## 🛠 Tech Stack
-
-### Frontend
-- React
-- TypeScript
-- Vite
-- Tailwind CSS
-
-### UI / Animation
-- Framer Motion
-- Lucide React
-
-### Data / Integrations
-- GitHub API
-
-### Deployment
-- Vercel
-
----
-
-## 📂 Project Structure
-
-```txt
-src
-│
-├── pages
-│   ├── ProjectsPage.tsx
-│   ├── AboutPage.tsx
-│   └── WhatElsePage.tsx
-│
-├── shared
-│   ├── components
-│   │   └── ContactSection.tsx
-│   │
-│   ├── hooks
-│   │   ├── useLanguage.ts
-│   │   └── useGitHubProjects.ts
-│   │
-│   ├── layout
-│   │   └── Container.tsx
-│   │
-│   └── data
-│       ├── about.ts
-│       └── artPhotos.ts
-│
-├── assets
-└── main.tsx
+[LinkedIn](https://www.linkedin.com/in/katheryn-mendezq) y [GitHub](https://github.com/KaMendez04)

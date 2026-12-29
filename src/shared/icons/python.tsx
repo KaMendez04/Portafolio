@@ -1,4 +1,6 @@
-const Python = (props: any) => (
+import type { SVGProps } from "react"
+
+const Python = (props: SVGProps<SVGSVGElement>) => (
   <svg {...props} fill="none" viewBox="16 16 32 32">
     <path
       fill="url(#python__a)"

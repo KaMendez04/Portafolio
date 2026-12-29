@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react"
-import { NavLink } from "react-router-dom"
+import { Link, NavLink } from "react-router-dom"
 import { motion, AnimatePresence } from "motion/react"
+import { Moon, Sun } from "lucide-react"
 import Container from "@/shared/layout/Container"
 import { cn } from "@/lib/utils"
+import { buttonVariants } from "@/shared/ui/buttonVariants"
 import type { Language } from "@/shared/hooks/useLanguage"
 
 type NavbarProps = {
@@ -28,11 +30,20 @@ export default function Navbar({
 
   const navItems = [
     { to: "/", labelEs: "Proyectos", labelEn: "Work" },
-    { to: "/about", labelEs: "Acerca de mí", labelEn: "About" },
-    { to: "/what-else", labelEs: "Más sobre mí", labelEn: "What Else?" },
+    { to: "/about", labelEs: "Sobre mí", labelEn: "About" },
+    { to: "/what-else", labelEs: "Arte", labelEn: "Art" },
   ]
 
-  const langLabel = language === "es" ? "ENG" : "ESP"
+  const isEs = language === "es"
+  const langLabel = isEs ? "EN" : "ES"
+  const langHint = isEs ? "Switch to English" : "Cambiar a español"
+  const contactLabel = isEs ? "Contacto" : "Contact"
+  const themeHint = isDark
+    ? isEs ? "Cambiar a modo claro" : "Switch to light mode"
+    : isEs ? "Cambiar a modo oscuro" : "Switch to dark mode"
+  const menuHint = menuOpen
+    ? isEs ? "Cerrar menú" : "Close menu"
+    : isEs ? "Abrir menú" : "Open menu"
 
   useEffect(() => {
     const handleResize = () => {
@@ -112,25 +123,25 @@ export default function Navbar({
   }, [])
 
   const logoSrc = isDark
-    ? "https://res.cloudinary.com/dozwkwkvj/image/upload/v1772768835/ChatGPT_Image_5_mar_2026_21_47_03_ujtprs.png"
-    : "https://res.cloudinary.com/dozwkwkvj/image/upload/v1772768998/ChatGPT_Image_5_mar_2026_21_49_49_qisnav.png"
+    ? "https://res.cloudinary.com/dozwkwkvj/image/upload/f_auto,q_auto,w_120/v1772768835/ChatGPT_Image_5_mar_2026_21_47_03_ujtprs.png"
+    : "https://res.cloudinary.com/dozwkwkvj/image/upload/f_auto,q_auto,w_120/v1772768998/ChatGPT_Image_5_mar_2026_21_49_49_qisnav.png"
 
   return (
     <motion.header
       ref={navbarRef}
       className="fixed inset-x-0 top-4 z-50"
       initial={{ y: 0 }}
-      animate={{ y: isVisible ? 0 : -120 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      animate={{ y: isVisible ? 0 : -100 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
     >
-      <Container className="relative pt-4 sm:pt-6">
+      <Container className="relative">
         <motion.div
           initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
           className="relative"
         >
-          <div className="rounded-[28px] border border-black/10 bg-white/85 px-4 py-3  backdrop-blur-xl dark:border-white/10 dark:bg-neutral-950/80 sm:px-5 lg:px-7">
+          <div className="rounded-full border border-line bg-paper/90 px-3 py-2 backdrop-blur-xl">
             <div className="grid grid-cols-[auto_1fr_auto] items-center gap-3 md:gap-6">
               {/* Left: logo */}
               <div className="flex items-center">
@@ -166,12 +177,13 @@ export default function Navbar({
                     {({ isActive }) => (
                       <>
                         <span>{language === "es" ? item.labelEs : item.labelEn}</span>
-                        <span
-                          className={cn(
-                            "mt-1 h-[2px] rounded-full bg-neutral-950 transition-all duration-300 dark:bg-white",
-                            isActive ? "w-10 opacity-100" : "w-0 opacity-0"
-                          )}
-                        />
+                        {isActive ? (
+                          <motion.span
+                            layoutId="nav-indicator"
+                            transition={{ type: "spring", stiffness: 420, damping: 36 }}
+                            className="absolute -bottom-1.5 h-[2px] w-full rounded-full bg-ink"
+                          />
+                        ) : null}
                       </>
                     )}
                   </NavLink>
@@ -183,6 +195,7 @@ export default function Navbar({
                 <button
                   type="button"
                   onClick={toggleLanguage}
+                  aria-label={langHint}
                   className="inline-flex h-10 items-center justify-center rounded-full border border-black/15 px-4 text-sm font-medium text-neutral-700 transition-all duration-200 hover:bg-neutral-900 hover:text-white active:scale-95 dark:border-white/15 dark:text-neutral-200 dark:hover:bg-white dark:hover:text-neutral-950"
                 >
                   {langLabel}
@@ -191,40 +204,15 @@ export default function Navbar({
                 <button
                   type="button"
                   onClick={toggleTheme}
-                  aria-label={isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
+                  aria-label={themeHint}
                   className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/10 text-neutral-600 transition-all duration-200 hover:bg-neutral-100 active:scale-95 dark:border-white/10 dark:text-neutral-300 dark:hover:bg-neutral-800"
                 >
-                  {isDark ? (
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <circle cx="12" cy="12" r="4" />
-                      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-                    </svg>
-                  ) : (
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="15"
-                      height="15"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                    </svg>
-                  )}
+                  {isDark ? <Sun size={17} aria-hidden /> : <Moon size={17} aria-hidden />}
                 </button>
+
+                <Link to="/#contacto" className={buttonVariants({ size: "sm" })}>
+                  {contactLabel}
+                </Link>
               </div>
 
               {/* Mobile actions */}
@@ -232,45 +220,16 @@ export default function Navbar({
                 <button
                   type="button"
                   onClick={toggleTheme}
-                  aria-label={isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
+                  aria-label={themeHint}
                   className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/10 text-neutral-600 transition-all duration-200 hover:bg-neutral-100 active:scale-95 dark:border-white/10 dark:text-neutral-300 dark:hover:bg-neutral-800"
                 >
-                  {isDark ? (
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <circle cx="12" cy="12" r="4" />
-                      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-                    </svg>
-                  ) : (
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="15"
-                      height="15"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                    </svg>
-                  )}
+                  {isDark ? <Sun size={17} aria-hidden /> : <Moon size={17} aria-hidden />}
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setMenuOpen((prev) => !prev)}
-                  aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+                  aria-label={menuHint}
                   aria-expanded={menuOpen}
                   aria-controls="mobile-menu"
                   className="relative z-[60] inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/10 text-neutral-700 transition-all duration-200 hover:bg-neutral-100 active:scale-95 dark:border-white/10 dark:text-neutral-200 dark:hover:bg-neutral-800"
@@ -344,9 +303,17 @@ export default function Navbar({
                         </NavLink>
                       ))}
 
-                      <div className="mt-2 border-t border-black/10 px-2 pt-3 dark:border-white/10">
+                      <div className="mt-2 flex gap-2 border-t border-line px-2 pb-1 pt-3">
+                        <Link
+                          to="/#contacto"
+                          onClick={() => setMenuOpen(false)}
+                          className={buttonVariants({ size: "sm" })}
+                        >
+                          {contactLabel}
+                        </Link>
                         <button
                           type="button"
+                          aria-label={langHint}
                           onClick={() => {
                             toggleLanguage()
                             setMenuOpen(false)

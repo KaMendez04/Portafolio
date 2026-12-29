@@ -6,6 +6,7 @@ const STORAGE_KEY = "portfolio-theme"
 
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(() => {
+    if (typeof window === "undefined") return "light"
     const saved = localStorage.getItem(STORAGE_KEY) as Theme | null
     if (saved === "light" || saved === "dark") return saved
 

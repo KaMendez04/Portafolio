@@ -1,94 +1,81 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/instrument-sans";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme inline {
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: var(--background);
+  --color-ink: var(--foreground);
+  --color-soft: var(--muted);
+  --color-line: var(--card-border);
+  --color-wash: var(--wash);
+  --color-card: var(--card);
+}
+
 :root {
+  color-scheme: light;
   --background: #fafaf9;
   --foreground: #111111;
-  --muted: #6b7280;
-  --card: rgba(255, 255, 255, 0.72);
-  --card-border: rgba(17, 17, 17, 0.08);
+  --muted: #5c5f66;
+  --card: #ffffff;
+  --card-border: rgba(17, 17, 17, 0.12);
+  --wash: #efefed;
 }
 
 .dark {
+  color-scheme: dark;
   --background: #0a0a0a;
   --foreground: #f5f5f5;
-  --muted: #a3a3a3;
-  --card: rgba(17, 17, 17, 0.72);
-  --card-border: rgba(255, 255, 255, 0.1);
+  --muted: #a8a8a8;
+  --card: #141414;
+  --card-border: rgba(255, 255, 255, 0.15);
+  --wash: #1c1c1c;
 }
 
 html {
   scroll-behavior: smooth;
-  transition:
-    background-color 0.45s ease,
-    color 0.45s ease;
-  scrollbar-width: none;
-}
-
-html::-webkit-scrollbar {
-  display: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--card-border) transparent;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
-  transition:
-    background-color 0.45s ease,
-    color 0.45s ease;
-      cursor: none;
+  font-family: var(--font-sans);
 }
 
-body,
-div,
-section,
-article,
-main,
-aside,
-header,
-footer,
-nav,
-button,
-a,
-input,
-textarea,
-select,
-span,
-p,
 h1,
 h2,
-h3,
-h4,
-h5,
-h6 {
-  transition:
-    background-color 0.45s ease,
-    border-color 0.45s ease,
-    color 0.35s ease,
-    box-shadow 0.45s ease,
-    fill 0.35s ease,
-    stroke 0.35s ease;
+h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 ::selection {
-  background: rgba(115, 115, 115, 0.18);
+  background: var(--foreground);
+  color: var(--background);
 }
 
-html,
-body,
-a,
-button,
-input,
-textarea,
-select,
-label,
-summary,
-[role="button"],
-[tabindex] {
-  cursor: none !important;
+:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+}
+
+/* Cada vitrina usa el color de su proyecto */
+.project-field {
+  background: var(--field-light);
+}
+
+.dark .project-field {
+  background: var(--field-dark);
 }
 
 ::view-transition-group(root) {
@@ -108,5 +95,23 @@ summary,
 @keyframes reveal {
   to {
     mask-size: 220vmax;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  ::view-transition-new(root) {
+    mask: none;
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

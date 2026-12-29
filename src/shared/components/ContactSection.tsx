@@ -1,8 +1,11 @@
-import { motion } from "motion/react"
+import { Linkedin, Mail } from "lucide-react"
+import { cn } from "@/lib/utils"
+import { buttonVariants } from "@/shared/ui/buttonVariants"
 import { useState } from "react"
-import Container from "@/shared/layout/Container"
+import { EMAIL, LINKEDIN_URL } from "@/shared/data/links"
+import Button from "@/shared/ui/Button"
+import SectionTitle from "@/shared/ui/SectionTitle"
 import type { Language } from "@/shared/hooks/useLanguage"
-import { supabase } from "@/lib/supabaseClient"
 
 type ContactSectionProps = {
   language: Language
@@ -22,19 +25,18 @@ export default function ContactSection({ language }: ContactSectionProps) {
   const [errors, setErrors] = useState<Errors>({ name: "", email: "", message: "" })
 
   const t = {
-    badge: language === "es" ? "Contacto" : "Contact",
     title: language === "es" ? "Hablemos" : "Let's talk",
     subtitle:
       language === "es"
-        ? "¿Tienes un proyecto en mente o simplemente quieres saludar? Escríbeme y te respondo pronto."
-        : "Have a project in mind or just want to say hi? Send me a message and I'll get back to you soon.",
+        ? "¿Buscas a alguien para tu equipo o tienes un proyecto en mente? Escríbeme por aquí o por LinkedIn."
+        : "Hiring for your team, or have a project in mind? Write to me here or on LinkedIn.",
     name: language === "es" ? "Nombre" : "Name",
     namePh: language === "es" ? "Tu nombre" : "Your name",
     email: language === "es" ? "Correo electrónico" : "Email address",
     emailPh: language === "es" ? "tu@correo.com" : "you@email.com",
     message: language === "es" ? "Mensaje" : "Message",
     messagePh:
-      language === "es" ? "¿En qué puedo ayudarte?" : "How can I help you?",
+      language === "es" ? "Cuéntame sobre el puesto o el proyecto" : "Tell me about the role or project",
     send: language === "es" ? "Enviar mensaje" : "Send message",
     sending: language === "es" ? "Enviando..." : "Sending...",
     successTitle: language === "es" ? "¡Mensaje enviado!" : "Message sent!",
@@ -44,8 +46,8 @@ export default function ContactSection({ language }: ContactSectionProps) {
         : "Thanks for reaching out. I'll get back to you soon.",
     errorMsg:
       language === "es"
-        ? "Ocurrió un error. Por favor intenta de nuevo."
-        : "Something went wrong. Please try again.",
+        ? "El mensaje no se envió. Intenta de nuevo o escríbeme por LinkedIn."
+        : "The message was not sent. Try again or write to me on LinkedIn.",
     nameRequired:
       language === "es" ? "El nombre es obligatorio." : "Name is required.",
     nameInvalid:
@@ -66,7 +68,7 @@ export default function ContactSection({ language }: ContactSectionProps) {
 
   const validateName = (value: string) => {
     const trimmed = value.trim()
-    const nameRegex = /^[A-Za-zÁÉÍÓÚáéíóúÑñÜü\s]+$/
+    const nameRegex = /^[\p{L}\s.'’-]+$/u
 
     if (!trimmed) return t.nameRequired
     if (!nameRegex.test(trimmed)) return t.nameInvalid
@@ -105,7 +107,7 @@ export default function ContactSection({ language }: ContactSectionProps) {
     let nextValue = value
 
     if (name === "name") {
-      nextValue = value.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñÜü\s]/g, "")
+      nextValue = value.replace(/[^\p{L}\s.'’-]/gu, "")
     }
 
     setForm((prev) => ({ ...prev, [name]: nextValue }))
@@ -125,7 +127,7 @@ export default function ContactSection({ language }: ContactSectionProps) {
     }
   }
 
-  const handleSubmit = async (e: React.MouseEvent<HTMLButtonElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
 
     if (!validateForm()) return
@@ -133,6 +135,8 @@ export default function ContactSection({ language }: ContactSectionProps) {
     setFormState("loading")
 
     try {
+      // Supabase solo se descarga cuando alguien envía el formulario
+      const { supabase } = await import("@/lib/supabaseClient")
       const res = await supabase.functions.invoke("contact", {
         body: {
           name: form.name.trim(),
@@ -151,151 +155,83 @@ export default function ContactSection({ language }: ContactSectionProps) {
     }
   }
 
+  const fieldClass = (invalid: boolean) =>
+    cn(
+      "w-full rounded-xl border bg-card px-4 py-3 placeholder:text-soft/80",
+      invalid ? "border-red-600 dark:border-red-400" : "border-line focus:border-ink",
+    )
+
+  const errorText = (field: keyof Errors) =>
+    errors[field] ? (
+      <p id={`contact-${field}-error`} className="mt-1.5 text-sm text-red-700 dark:text-red-400">
+        {errors[field]}
+      </p>
+    ) : null
+
+  const fieldProps = (field: keyof Errors) => ({
+    id: `contact-${field}`,
+    name: field,
+    value: form[field],
+    onChange: handleChange,
+    className: fieldClass(!!errors[field]),
+    "aria-invalid": !!errors[field],
+    "aria-describedby": errors[field] ? `contact-${field}-error` : undefined,
+  })
+
   return (
-    <section className="pb-28 pt-24 sm:pt-28 lg:pt-32">
-      <Container>
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55 }}
-          className="mx-auto max-w-2xl"
+    <section id="contacto" className="mt-28 grid scroll-mt-28 gap-10 border-t border-line py-20 sm:mt-36 sm:py-28 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+      <div>
+        <SectionTitle title={t.title} description={t.subtitle} />
+        <a href={`mailto:${EMAIL}`} className="mt-7 flex w-fit items-center gap-2 font-medium underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-ink">
+          <Mail size={18} aria-hidden />
+          {EMAIL}
+        </a>
+        <a
+          href={LINKEDIN_URL}
+          target="_blank"
+          rel="noreferrer"
+          className={buttonVariants({ variant: "secondary", className: "mt-6" })}
         >
-          <div className="mb-12 text-center">
-            <span className="rounded-full border px-3 py-1 text-xs font-medium uppercase tracking-[0.25em] text-neutral-500 dark:text-neutral-400">
-              {t.badge}
-            </span>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-neutral-950 sm:text-4xl dark:text-white">
-              {t.title}
-            </h2>
-            <p className="mt-4 text-sm text-neutral-600 sm:text-base dark:text-neutral-300">
-              {t.subtitle}
-            </p>
-          </div>
+          <Linkedin size={17} aria-hidden />
+          LinkedIn
+        </a>
+      </div>
 
-          {formState === "success" ? (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.4 }}
-              className="rounded-[28px] border border-[var(--card-border)] bg-[var(--card)] p-10 text-center"
-            >
-              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-neutral-950 dark:bg-white">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="28"
-                  height="28"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="text-white dark:text-neutral-950"
-                >
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-              </div>
-
-              <h3 className="text-xl font-semibold text-neutral-950 dark:text-white">
-                {t.successTitle}
-              </h3>
-              <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300">
-                {t.successSub}
-              </p>
-
-              <button
-                onClick={() => setFormState("idle")}
-                className="mt-6 text-xs font-medium text-neutral-500 underline-offset-4 hover:underline dark:text-neutral-400"
-              >
-                {t.sendAnother}
-              </button>
-            </motion.div>
-          ) : (
-            <div className="rounded-[28px] border border-[var(--card-border)] bg-[var(--card)] p-8 sm:p-10">
-              <div className="space-y-5">
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
-                      {t.name}
-                    </label>
-                    <input
-                      type="text"
-                      name="name"
-                      value={form.name}
-                      onChange={handleChange}
-                      placeholder={t.namePh}
-                      autoComplete="name"
-                      className={`w-full rounded-xl border bg-transparent px-4 py-3 text-sm text-neutral-900 placeholder-neutral-400 outline-none transition dark:text-white dark:placeholder-neutral-500 ${
-                        errors.name
-                          ? "border-red-500 focus:border-red-500 dark:border-red-500 dark:focus:border-red-500"
-                          : "border-black/10 focus:border-neutral-400 dark:border-white/10 dark:focus:border-white/30"
-                      }`}
-                    />
-                    {errors.name && (
-                      <p className="text-xs text-red-500">{errors.name}</p>
-                    )}
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
-                      {t.email}
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      value={form.email}
-                      onChange={handleChange}
-                      placeholder={t.emailPh}
-                      autoComplete="email"
-                      className={`w-full rounded-xl border bg-transparent px-4 py-3 text-sm text-neutral-900 placeholder-neutral-400 outline-none transition dark:text-white dark:placeholder-neutral-500 ${
-                        errors.email
-                          ? "border-red-500 focus:border-red-500 dark:border-red-500 dark:focus:border-red-500"
-                          : "border-black/10 focus:border-neutral-400 dark:border-white/10 dark:focus:border-white/30"
-                      }`}
-                    />
-                    {errors.email && (
-                      <p className="text-xs text-red-500">{errors.email}</p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
-                    {t.message}
-                  </label>
-                  <textarea
-                    name="message"
-                    value={form.message}
-                    onChange={handleChange}
-                    placeholder={t.messagePh}
-                    rows={5}
-                    className={`w-full resize-none rounded-xl border bg-transparent px-4 py-3 text-sm text-neutral-900 placeholder-neutral-400 outline-none transition dark:text-white dark:placeholder-neutral-500 ${
-                      errors.message
-                        ? "border-red-500 focus:border-red-500 dark:border-red-500 dark:focus:border-red-500"
-                        : "border-black/10 focus:border-neutral-400 dark:border-white/10 dark:focus:border-white/30"
-                    }`}
-                  />
-                  {errors.message && (
-                    <p className="text-xs text-red-500">{errors.message}</p>
-                  )}
-                </div>
-
-                {formState === "error" && (
-                  <p className="text-xs text-red-500">{t.errorMsg}</p>
-                )}
-
-                <button
-                  onClick={handleSubmit}
-                  disabled={formState === "loading"}
-                  className="w-full rounded-xl bg-neutral-950 px-6 py-3.5 text-sm font-medium text-white transition hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200"
-                >
-                  {formState === "loading" ? t.sending : t.send}
-                </button>
-              </div>
+      {formState === "success" ? (
+        <div role="status" className="self-start rounded-3xl bg-wash p-8">
+          <h3 className="text-2xl font-semibold">{t.successTitle}</h3>
+          <p className="mt-2 text-soft">{t.successSub}</p>
+          <Button variant="secondary" className="mt-6" onClick={() => setFormState("idle")}>
+            {t.sendAnother}
+          </Button>
+        </div>
+      ) : (
+        <form noValidate onSubmit={handleSubmit} className="space-y-5">
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label htmlFor="contact-name" className="mb-1.5 block font-medium">{t.name}</label>
+              <input type="text" placeholder={t.namePh} autoComplete="name" {...fieldProps("name")} />
+              {errorText("name")}
             </div>
-          )}
-        </motion.div>
-      </Container>
+            <div>
+              <label htmlFor="contact-email" className="mb-1.5 block font-medium">{t.email}</label>
+              <input type="email" placeholder={t.emailPh} autoComplete="email" {...fieldProps("email")} />
+              {errorText("email")}
+            </div>
+          </div>
+          <div>
+            <label htmlFor="contact-message" className="mb-1.5 block font-medium">{t.message}</label>
+            <textarea rows={5} placeholder={t.messagePh} {...fieldProps("message")} />
+            {errorText("message")}
+          </div>
+          {formState === "error" ? (
+            <p role="alert" className="text-red-700 dark:text-red-400">{t.errorMsg}</p>
+          ) : null}
+          <Button type="submit" size="lg" disabled={formState === "loading"}>
+            {formState === "loading" ? t.sending : t.send}
+          </Button>
+        </form>
+      )}
     </section>
   )
 }

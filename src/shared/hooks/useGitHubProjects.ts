@@ -1,18 +1,24 @@
 import { useEffect, useState } from "react"
-import { projectMeta, type PortfolioProject } from "../data/projects"
 
-export function useGithubProjects() { //
-  const [projects, setProjects] = useState<PortfolioProject[]>([])
+export type GithubProject = {
+  id: number
+  repoName: string
+  githubUrl: string
+  language: string | null
+}
+
+const repoNames = [
+  "Admin_CamaraGanaderosHojancha",
+  "CamaraGanaderosHojancha_Front",
+  "Artesan-as-Guapinol",
+  "Progra4ProyectoFrontend",
+  "StroopGame-Frontend",
+  "FollowTheCoin",
+]
+
+export function useGithubProjects() {
+  const [projects, setProjects] = useState<GithubProject[]>([])
   const [loading, setLoading] = useState(true)
-
-  const repoNames = [
-    "Admin_CamaraGanaderosHojancha",
-    "CamaraGanaderosHojancha_Front",
-    "Artesan-as-Guapinol",
-    "Progra4ProyectoFrontend",
-    "StroopGame-Frontend",
-    "FollowTheCoin",
-  ]
 
   useEffect(() => {
     const fetchRepos = async () => {
@@ -26,19 +32,12 @@ export function useGithubProjects() { //
             }
 
             const repo = await res.json()
-            const meta = projectMeta[repoName]
 
             return {
               id: repo.id,
               repoName: repo.name,
               githubUrl: repo.html_url,
               language: repo.language,
-              title: meta?.title ?? repo.name,
-              descriptionEs: meta?.descriptionEs ?? "Descripción próximamente.",
-              descriptionEn: meta?.descriptionEn ?? "Description coming soon.",
-              tech: meta?.tech ?? [],
-              image: meta?.image ?? "",
-              demoUrl: meta?.demoUrl,
             }
           })
         )
